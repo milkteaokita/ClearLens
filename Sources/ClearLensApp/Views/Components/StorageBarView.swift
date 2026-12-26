@@ -1,12 +1,10 @@
 import ClearLensCore
 import SwiftUI
 
-/// Dual macOS Storage-style horizontal capacity visualization:
-/// 1) Overall boot disk capacity (Used / Purgeable / Strictly Free)
-/// 2) Detailed color-coded breakdown of what macOS hides inside "系統資料 / 其他"
 struct StorageBarView: View {
     let overview: DiskOverview
     let categoryTotals: [StorageCategory: Int64]
+    let language: AppLanguage
     let onSelectCategory: (StorageCategory) -> Void
 
     private var physicalCategories: [(category: StorageCategory, bytes: Int64)] {
@@ -19,15 +17,19 @@ struct StorageBarView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            // 1. Boot Disk Overview Bar
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .firstTextBaseline) {
                     Label(overview.volumeName, systemImage: "internaldrive.fill")
                         .font(.headline)
                     Spacer()
-                    Text("可用 \(ByteFormatter.string(from: overview.importantAvailableBytes)) / 總計 \(ByteFormatter.string(from: overview.totalCapacityBytes))")
-                        .font(.subheadline.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                    Text(L10n.f(
+                        "overview.storage.available_of_total",
+                        lang: language,
+                        ByteFormatter.string(from: overview.importantAvailableBytes),
+                        ByteFormatter.string(from: overview.totalCapacityBytes)
+                    ))
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(.secondary)
                 }
 
                 GeometryReader { geo in
@@ -57,11 +59,20 @@ struct StorageBarView: View {
                 .frame(height: 14)
 
                 HStack(spacing: 16) {
-                    legendDot(color: .accentColor.opacity(0.85), label: "實際使用", value: overview.effectiveUsedBytes)
+                    legendDot(
+                        color: .accentColor.opacity(0.85),
+                        text: L10n.f("overview.storage.legend_used", lang: language, ByteFormatter.string(from: overview.effectiveUsedBytes))
+                    )
                     if overview.purgeableBytes > 0 {
-                        legendDot(color: StorageCategory.snapshotsAndPurgeable.color.opacity(0.75), label: "APFS 可清除空間", value: overview.purgeableBytes)
+                        legendDot(
+                            color: StorageCategory.snapshotsAndPurgeable.color.opacity(0.75),
+                            text: L10n.f("overview.storage.legend_purgeable", lang: language, ByteFormatter.string(from: overview.purgeableBytes))
+                        )
                     }
-                    legendDot(color: .primary.opacity(0.15), label: "純剩餘空間", value: overview.availableBytes)
+                    legendDot(
+                        color: .primary.opacity(0.15),
+                        text: L10n.f("overview.storage.legend_free", lang: language, ByteFormatter.string(from: overview.availableBytes))
+                    )
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -69,13 +80,12 @@ struct StorageBarView: View {
 
             Divider()
 
-            // 2. "System Data / Other" Segmented Breakdown Bar
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("「系統資料 / 其他」拆解佔比")
+                    Text(L10n.t("overview.storage.breakdown_title", lang: language))
                         .font(.headline)
                     Spacer()
-                    Text("已剖析 \(ByteFormatter.string(from: overview.scannedSystemDataBytes))")
+                    Text(L10n.f("overview.storage.analyzed_total", lang: language, ByteFormatter.string(from: overview.scannedSystemDataBytes)))
                         .font(.subheadline.weight(.semibold).monospacedDigit())
                         .foregroundStyle(.primary)
                 }
@@ -89,7 +99,7 @@ struct StorageBarView: View {
                             RoundedRectangle(cornerRadius: 4, style: .continuous)
                                 .fill(entry.category.color)
                                 .frame(width: width)
-                                .help("\(entry.category.title)：\(ByteFormatter.string(from: entry.bytes))")
+                                .help("\(entry.category.title(in: language)): \(ByteFormatter.string(from: entry.bytes))")
                                 .onTapGesture {
                                     onSelectCategory(entry.category)
                                 }
@@ -100,7 +110,6 @@ struct StorageBarView: View {
                 }
                 .frame(height: 22)
 
-                // Interactive category chips legend
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 185), spacing: 8)], alignment: .leading, spacing: 8) {
                     ForEach(physicalCategories, id: \.category) { entry in
                         Button {
@@ -110,7 +119,7 @@ struct StorageBarView: View {
                                 Circle()
                                     .fill(entry.category.color)
                                     .frame(width: 9, height: 9)
-                                Text(entry.category.title)
+                                Text(entry.category.title(in: language))
                                     .font(.caption.weight(.medium))
                                     .lineLimit(1)
                                 Spacer(minLength: 4)
@@ -135,12 +144,12 @@ struct StorageBarView: View {
         )
     }
 
-    private func legendDot(color: Color, label: String, value: Int64) -> some View {
+    private func legendDot(color: Color, text: String) -> some View {
         HStack(spacing: 5) {
             Circle()
                 .fill(color)
                 .frame(width: 8, height: 8)
-            Text("\(label)：\(ByteFormatter.string(from: value))")
+            Text(text)
                 .monospacedDigit()
         }
     }

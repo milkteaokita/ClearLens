@@ -1,7 +1,6 @@
 import ClearLensCore
 import SwiftUI
 
-/// Displays this session's cleanup log with quick access to Trash so users always stay in control.
 struct HistoryView: View {
     @Bindable var viewModel: ScannerViewModel
 
@@ -9,9 +8,9 @@ struct HistoryView: View {
         VStack(spacing: 0) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("本次工作階段清理紀錄")
+                    Text(viewModel.t("history.title"))
                         .font(.title3.bold())
-                    Text("所有項目均採「移至垃圾桶」模式，未清空前皆可於 Finder 垃圾桶還原。")
+                    Text(viewModel.t("history.subtitle"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -19,7 +18,7 @@ struct HistoryView: View {
                 Button {
                     viewModel.openTrashInFinder()
                 } label: {
-                    Label("開啟垃圾桶", systemImage: "trash")
+                    Label(viewModel.t("history.open_trash"), systemImage: "trash")
                 }
                 .buttonStyle(.bordered)
             }
@@ -32,9 +31,9 @@ struct HistoryView: View {
                     Image(systemName: "clock.badge.checkmark")
                         .font(.system(size: 38))
                         .foregroundStyle(.secondary)
-                    Text("尚未執行任何清理")
+                    Text(viewModel.t("history.empty.title"))
                         .font(.headline)
-                    Text("勾選要整理的項目並點擊底部「預覽並移至垃圾桶」後，每次紀錄會顯示於此。")
+                    Text(viewModel.t("history.empty.desc"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -50,15 +49,15 @@ struct HistoryView: View {
                                     Spacer()
                                     switch entry.status {
                                     case .trashed:
-                                        Text("已移至垃圾桶")
+                                        Text(viewModel.t("clean.history.trashed_short"))
                                             .font(.caption)
                                             .foregroundStyle(.green)
                                     case .blocked(let reason):
-                                        Text("攔截：\(reason)")
+                                        Text(viewModel.f("clean.history.blocked_short", reason))
                                             .font(.caption)
                                             .foregroundStyle(.indigo)
                                     case .failed(let msg):
-                                        Text("失敗：\(msg)")
+                                        Text(viewModel.f("clean.history.failed_short", msg))
                                             .font(.caption)
                                             .foregroundStyle(.red)
                                     }
@@ -71,8 +70,12 @@ struct HistoryView: View {
                             HStack {
                                 Text(Self.timestampString(report.timestamp))
                                 Spacer()
-                                Text("成功 \(report.trashedCount) 項 · \(ByteFormatter.string(from: report.totalFreedBytes))")
-                                    .monospacedDigit()
+                                Text(viewModel.f(
+                                    "history.section_summary",
+                                    Int64(report.trashedCount),
+                                    ByteFormatter.string(from: report.totalFreedBytes)
+                                ))
+                                .monospacedDigit()
                             }
                         }
                     }

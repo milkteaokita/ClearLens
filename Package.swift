@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "ClearLens",
-    defaultLocalization: "zh-Hant",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v14)
     ],
@@ -20,7 +20,10 @@ let package = Package(
     targets: [
         .target(
             name: "ClearLensCore",
-            path: "Sources/ClearLensCore"
+            path: "Sources/ClearLensCore",
+            resources: [
+                .process("Resources")
+            ]
         ),
         .executableTarget(
             name: "ClearLensApp",

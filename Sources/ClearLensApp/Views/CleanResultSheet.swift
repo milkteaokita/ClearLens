@@ -1,9 +1,9 @@
 import ClearLensCore
 import SwiftUI
 
-/// Post-cleanup summary modal showing moved-to-Trash items, freed space, and any protected/failed items.
 struct CleanResultSheet: View {
     let report: CleanReport
+    let language: AppLanguage
     let onOpenTrash: () -> Void
     let onClose: () -> Void
 
@@ -15,11 +15,16 @@ struct CleanResultSheet: View {
                     .foregroundStyle(report.failedCount == 0 ? .green : .orange)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("已移至垃圾桶")
+                    Text(L10n.t("result.title", lang: language))
                         .font(.title2.bold())
-                    Text("成功移動 \(report.trashedCount) 個項目，共計 \(ByteFormatter.string(from: report.totalFreedBytes))")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    Text(L10n.f(
+                        "result.subtitle",
+                        lang: language,
+                        Int64(report.trashedCount),
+                        ByteFormatter.string(from: report.totalFreedBytes)
+                    ))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
                 }
             }
 
@@ -27,7 +32,7 @@ struct CleanResultSheet: View {
                 HStack(alignment: .top, spacing: 8) {
                     Image(systemName: "info.circle.fill")
                         .foregroundStyle(.blue)
-                    Text("檔案目前已安全存放於 macOS 垃圾桶中。確認各 App 運作正常後，再清空垃圾桶即可實際收回硬碟空間。")
+                    Text(L10n.t("result.tip", lang: language))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -66,13 +71,13 @@ struct CleanResultSheet: View {
                 Button {
                     onOpenTrash()
                 } label: {
-                    Label("開啟垃圾桶檢視", systemImage: "trash")
+                    Label(L10n.t("result.open_trash", lang: language), systemImage: "trash")
                 }
                 .buttonStyle(.bordered)
 
                 Spacer()
 
-                Button("完成", action: onClose)
+                Button(L10n.t("result.done", lang: language), action: onClose)
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
             }
@@ -96,11 +101,11 @@ struct CleanResultSheet: View {
     private func statusDescription(for status: CleanItemStatus) -> String {
         switch status {
         case .trashed:
-            return "已安全移至垃圾桶（可於垃圾桶還原）"
+            return L10n.t("clean.status.trashed", lang: language)
         case .blocked(let reason):
-            return "安全防呆攔截：\(reason)"
+            return L10n.f("clean.status.blocked", lang: language, reason)
         case .failed(let message):
-            return "無法移動：\(message)"
+            return L10n.f("clean.status.failed", lang: language, message)
         }
     }
 }

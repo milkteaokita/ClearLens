@@ -8,7 +8,7 @@ struct ContentView: View {
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             SidebarView(viewModel: viewModel)
-                .navigationSplitViewColumnWidth(min: 220, ideal: 250, max: 300)
+                .navigationSplitViewColumnWidth(min: 220, ideal: 255, max: 310)
         } detail: {
             ZStack(alignment: .bottom) {
                 detailContent
@@ -35,18 +35,58 @@ struct ContentView: View {
                     Button {
                         viewModel.openFullDiskAccessSettings()
                     } label: {
-                        Label("權限受限", systemImage: "lock.shield")
+                        Label(viewModel.t("toolbar.limited_access"), systemImage: "lock.shield")
                             .foregroundStyle(.orange)
                     }
-                    .help("開啟系統設定以授予「完整磁碟取用權限」")
+                    .help(viewModel.t("toolbar.limited_access_help"))
                 }
+
+                // Live Language Switcher Menu (Auto / In-App / macOS System Settings)
+                Menu {
+                    Button {
+                        viewModel.selectedLanguage = .system
+                    } label: {
+                        HStack {
+                            Text(viewModel.labelForLanguageOption(.system))
+                            if viewModel.selectedLanguage == .system {
+                                Image(systemName: "checkmark")
+                            }
+                        }
+                    }
+
+                    Divider()
+
+                    ForEach(AppLanguage.concreteLanguages) { lang in
+                        Button {
+                            viewModel.selectedLanguage = lang
+                        } label: {
+                            HStack {
+                                Text(lang.nativeDisplayName)
+                                if viewModel.selectedLanguage == lang {
+                                    Image(systemName: "checkmark")
+                                }
+                            }
+                        }
+                    }
+
+                    Divider()
+
+                    Button {
+                        viewModel.openSystemLanguageSettings()
+                    } label: {
+                        Label(viewModel.t("app.menu.system_language_settings"), systemImage: "gear")
+                    }
+                } label: {
+                    Label(viewModel.effectiveLanguage.nativeDisplayName, systemImage: "globe")
+                }
+                .help(viewModel.t("toolbar.language_help"))
 
                 Button {
                     viewModel.isInspectorPresented.toggle()
                 } label: {
-                    Label("檢視器", systemImage: "sidebar.right")
+                    Label(viewModel.t("toolbar.inspector"), systemImage: "sidebar.right")
                 }
-                .help("顯示或隱藏右側詳細說明面板 (⌘⇧I)")
+                .help(viewModel.t("toolbar.inspector_help"))
             }
         }
         .sheet(isPresented: $viewModel.showingConfirmationSheet) {
@@ -55,6 +95,7 @@ struct ContentView: View {
         .sheet(item: $viewModel.latestCleanReport) { report in
             CleanResultSheet(
                 report: report,
+                language: viewModel.effectiveLanguage,
                 onOpenTrash: { viewModel.openTrashInFinder() },
                 onClose: { viewModel.latestCleanReport = nil }
             )
@@ -72,7 +113,7 @@ struct ContentView: View {
                     VStack(spacing: 12) {
                         ProgressView()
                             .controlSize(.large)
-                        Text("正在將選取項目安全移至垃圾桶…")
+                        Text(viewModel.t("toolbar.cleaning_overlay"))
                             .font(.headline)
                     }
                     .padding(26)
@@ -86,8 +127,6 @@ struct ContentView: View {
             }
         }
     }
-
-    // MARK: - Detail Switcher
 
     @ViewBuilder
     private var detailContent: some View {
@@ -103,33 +142,37 @@ struct ContentView: View {
         }
     }
 
-    // MARK: - Floating Bottom Selection Bar
-
     private var bottomSelectionBar: some View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 8) {
-                    Text("已勾選 \(viewModel.selectedItems.count) 個項目")
+                    Text(viewModel.f("bar.selected_count", Int64(viewModel.selectedItems.count)))
                         .font(.headline)
                     Text("·")
                         .foregroundStyle(.secondary)
-                    Text("預計釋放 \(ByteFormatter.string(from: viewModel.selectedTotalBytes))")
+                    Text(viewModel.f("bar.estimated_free", ByteFormatter.string(from: viewModel.selectedTotalBytes)))
                         .font(.headline.monospacedDigit())
                         .foregroundStyle(Color.accentColor)
                 }
 
                 HStack(spacing: 10) {
                     if viewModel.selectedSafeCount > 0 {
-                        Label("\(viewModel.selectedSafeCount) 項安全可清", systemImage: SafetyLevel.safe.sfSymbol)
-                            .font(.caption)
-                            .foregroundStyle(SafetyLevel.safe.color)
+                        Label(
+                            viewModel.f("bar.safe_count", Int64(viewModel.selectedSafeCount)),
+                            systemImage: SafetyLevel.safe.sfSymbol
+                        )
+                        .font(.caption)
+                        .foregroundStyle(SafetyLevel.safe.color)
                     }
                     if viewModel.selectedCautionCount > 0 {
-                        Label("\(viewModel.selectedCautionCount) 項謹慎確認", systemImage: SafetyLevel.caution.sfSymbol)
-                            .font(.caption)
-                            .foregroundStyle(SafetyLevel.caution.color)
+                        Label(
+                            viewModel.f("bar.caution_count", Int64(viewModel.selectedCautionCount)),
+                            systemImage: SafetyLevel.caution.sfSymbol
+                        )
+                        .font(.caption)
+                        .foregroundStyle(SafetyLevel.caution.color)
                     }
-                    Text("（將移至垃圾桶，可隨時還原）")
+                    Text(viewModel.t("bar.trash_note"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -137,7 +180,7 @@ struct ContentView: View {
 
             Spacer()
 
-            Button("清除勾選") {
+            Button(viewModel.t("bar.clear")) {
                 viewModel.clearSelection()
             }
             .buttonStyle(.bordered)
@@ -145,7 +188,7 @@ struct ContentView: View {
             Button {
                 viewModel.showingConfirmationSheet = true
             } label: {
-                Label("預覽並移至垃圾桶…", systemImage: "trash")
+                Label(viewModel.t("bar.review_trash"), systemImage: "trash")
             }
             .buttonStyle(.borderedProminent)
             .tint(viewModel.selectedCautionCount > 0 ? .orange : .accentColor)
@@ -161,10 +204,10 @@ struct ContentView: View {
 
 // MARK: - Isolated Sidebar View
 
-/// Dedicated sidebar using optional `List(selection:)` with uniform `SidebarDestination` tags
-/// (no `NavigationLink(value:)` conflict and no `.safeAreaInset` scroll jitter).
 private struct SidebarView: View {
     @Bindable var viewModel: ScannerViewModel
+
+    private var lang: AppLanguage { viewModel.effectiveLanguage }
 
     private var selectionBinding: Binding<SidebarDestination?> {
         Binding(
@@ -183,9 +226,9 @@ private struct SidebarView: View {
     var body: some View {
         VStack(spacing: 0) {
             List(selection: selectionBinding) {
-                Section("總覽") {
+                Section(viewModel.t("sidebar.section.overview")) {
                     sidebarRow(
-                        title: "系統資料總覽",
+                        title: viewModel.t("sidebar.item.overview"),
                         symbol: "chart.bar.doc.horizontal.fill",
                         tint: .accentColor,
                         trailingText: viewModel.scanResult.map {
@@ -195,7 +238,7 @@ private struct SidebarView: View {
                     .tag(SidebarDestination.overview)
 
                     sidebarRow(
-                        title: "全部細項清單",
+                        title: viewModel.t("sidebar.item.all_items"),
                         symbol: "list.bullet.rectangle.portrait",
                         tint: .secondary,
                         trailingText: viewModel.allItems.isEmpty ? nil : "\(viewModel.allItems.count)"
@@ -203,10 +246,10 @@ private struct SidebarView: View {
                     .tag(SidebarDestination.allItems)
                 }
 
-                Section("「系統資料 / 其他」拆解") {
+                Section(viewModel.t("sidebar.section.breakdown")) {
                     ForEach(StorageCategory.allCases, id: \.sidebarDestination) { category in
                         sidebarRow(
-                            title: category.title,
+                            title: category.title(in: lang),
                             symbol: category.sfSymbol,
                             tint: category.color,
                             trailingText: categoryTrailingText(for: category)
@@ -215,9 +258,9 @@ private struct SidebarView: View {
                     }
                 }
 
-                Section("安全與紀錄") {
+                Section(viewModel.t("sidebar.section.safety")) {
                     sidebarRow(
-                        title: "清理紀錄",
+                        title: viewModel.t("sidebar.item.history"),
                         symbol: "list.bullet.clipboard",
                         tint: .secondary,
                         trailingText: viewModel.cleanHistory.isEmpty ? nil : "\(viewModel.cleanHistory.count)"
@@ -234,10 +277,10 @@ private struct SidebarView: View {
                 HStack(spacing: 6) {
                     Image(systemName: "shield.lefthalf.filled.badge.checkmark")
                         .foregroundStyle(.green)
-                    Text("垃圾桶安全模式啟用中")
+                    Text(viewModel.t("sidebar.footer.title"))
                         .font(.caption.weight(.medium))
                 }
-                Text("受保護路徑自動鎖定，清理皆可還原")
+                Text(viewModel.t("sidebar.footer.subtitle"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -278,7 +321,7 @@ private struct SidebarView: View {
         if category == .snapshotsAndPurgeable,
            let snapCount = viewModel.scanResult?.localSnapshots.count,
            snapCount > 0 {
-            return "\(snapCount) 份"
+            return viewModel.f("sidebar.snapshots_count", Int64(snapCount))
         }
         return nil
     }
@@ -292,7 +335,6 @@ private extension StorageCategory {
 
 // MARK: - Isolated Toolbar Scan Control
 
-/// Isolates high-frequency `viewModel.progress` updates so they never invalidate the sidebar or split view.
 private struct ToolbarScanControlView: View {
     @Bindable var viewModel: ScannerViewModel
 
@@ -301,12 +343,12 @@ private struct ToolbarScanControlView: View {
             HStack(spacing: 8) {
                 ProgressView()
                     .controlSize(.small)
-                Text(viewModel.progress?.currentStage ?? "掃描中…")
+                Text(viewModel.progress?.currentStage ?? viewModel.t("toolbar.scanning_fallback"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .frame(width: 190, alignment: .leading)
-                Button("停止") {
+                Button(viewModel.t("toolbar.stop")) {
                     viewModel.cancelScan()
                 }
                 .controlSize(.small)
@@ -315,9 +357,9 @@ private struct ToolbarScanControlView: View {
             Button {
                 viewModel.startScan()
             } label: {
-                Label("重新掃描", systemImage: "arrow.clockwise")
+                Label(viewModel.t("toolbar.rescan"), systemImage: "arrow.clockwise")
             }
-            .help("重新掃描「系統資料 / 其他」(⌘R)")
+            .help(viewModel.t("toolbar.rescan_help"))
         }
     }
 }

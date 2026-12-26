@@ -1,122 +1,129 @@
 # ClearLens
 
-原生 macOS SwiftUI 工具，將 macOS 儲存空間設定中籠統的「系統資料 / 其他」拆解為清楚的分類、用途說明與安全等級，並僅透過系統垃圾桶執行可還原清理。
+**English** | [繁體中文](./docs/README.zh-Hant.md) | [日本語](./docs/README.ja.md) | [简体中文](./docs/README.zh-Hans.md) | [한국어](./docs/README.ko.md)
+
+A native macOS SwiftUI utility that dissects macOS Storage Settings' opaque **"System Data / Other"** bucket into transparent categories with plain-language explanations, safety ratings, and Trash-only reversible cleanup.
 
 ![Platform: macOS 14+](https://img.shields.io/badge/macOS-14.0%2B-000000?logo=apple)
 ![Swift: 6.0](https://img.shields.io/badge/Swift-6.0-F05138?logo=swift&logoColor=white)
+![Languages: EN · 繁中 · 日本語 · 简中 · 한국어](https://img.shields.io/badge/i18n-EN%20%7C%20繁中%20%7C%20日本語%20%7C%20简中%20%7C%20한국어-2563EB)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ---
 
-## 功能摘要
+## Features
 
-- **8 大「系統資料 / 其他」拆解（零重複計算）**
-  - **應用程式快取**：`~/Library/Caches`（瀏覽器、串流與 App 快取）
-  - **開發者與工具快取**：Xcode DerivedData / DeviceSupport / Archives / CoreSimulator、Homebrew、Docker 虛擬磁碟、`~/.npm`、`~/.pnpm-store`、`~/.yarn`、`~/.cache`、`~/.gradle`、`~/.m2`、`~/.cargo`、`~/.ollama/models` 等
-  - **應用程式資料**：`~/Library/Application Support`（標示疑似已移除 App 殘留）
-  - **App 沙盒容器**：`~/Library/Containers` 與 `Group Containers`（自動讀取 `.com.apple.containermanagerd.metadata.plist`，還原 macOS Sequoia UUID 容器名稱）
-  - **日誌與診斷報告**：`~/Library/Logs` 與 `~/Library/DiagnosticReports`
-  - **郵件、訊息與裝置備份**：解析 `MobileSync/Backup` 裝置名稱與 iOS 版本、獨立掃描 `Messages/Attachments`（保護 `chat.db`）、唯讀透視 `~/Library/Mail`
-  - **系統共享與暫存**：唯讀透視 `/Library/Caches`、`/Library/Logs`、`/Library/Updates`、`/Library/Application Support`、`/private/var/folders`
-  - **本機快照與可清除空間**：偵測 Time Machine APFS 本機快照（`tmutil listlocalsnapshots /`）與 APFS Purgeable Space
-- **精準磁碟統計**：使用 POSIX `fts` 計算實際配置區塊（`st_blocks * 512`），正確處理 APFS 稀疏檔、iCloud dataless 檔、硬連結去重且不追蹤符號連結。
-- **白話說明與子資料夾鑽取**：檢視器說明「這是什麼」、「為何歸類為系統資料」與「移除影響」；支援展開大型資料夾與在 Finder 顯示。
-- **安全分級與防呆**：
-  - `安全可清` / `謹慎確認` / `僅供檢視（鎖定）`
-  - 清理一律透過 `FileManager.trashItem` 移至 macOS 垃圾桶（可於垃圾桶還原），絕不直接 `rm -rf`。
-  - 內建 `SafetyGuard` 強制封鎖系統根目錄、SIP 目錄、個人資料夾、Keychain、Preferences、郵件/訊息主資料庫、`.app` 封裝與符號連結繞過。
-  - **純本機運作**：零遙測、零帳號、不連網。
+- **8 Non-Overlapping "System Data / Other" Categories (Zero Double-Counting)**
+  - **App Caches**: `~/Library/Caches` (browsers, streaming apps, thumbnails)
+  - **Developer & Tool Caches**: Xcode DerivedData / DeviceSupport / Archives / CoreSimulator, Homebrew, Docker virtual disk (`Docker.raw`), `~/.npm`, `~/.pnpm-store`, `~/.yarn`, `~/.cache`, `~/.gradle`, `~/.m2`, `~/.cargo`, `~/.ollama/models`, and more
+  - **Application Support**: `~/Library/Application Support` with possible uninstalled-app leftover detection
+  - **App Sandbox Containers**: `~/Library/Containers` & `Group Containers` — reads `.com.apple.containermanagerd.metadata.plist` to resolve opaque macOS Sequoia UUID containers back to real app names and icons
+  - **Logs & Diagnostics**: `~/Library/Logs` and `~/Library/DiagnosticReports`
+  - **Mail, Messages & Backups**: parses iPhone/iPad device names & iOS versions inside `MobileSync/Backup`, isolates `Messages/Attachments` (never touches `chat.db`), and shows `~/Library/Mail` read-only
+  - **System & Shared Space**: read-only inspection of `/Library/Caches`, `/Library/Logs`, `/Library/Updates`, `/Library/Application Support`, and `/private/var/folders`
+  - **Snapshots & Purgeable**: inspects Time Machine local APFS snapshots (`tmutil listlocalsnapshots /`) and APFS Purgeable Space
+- **Accurate Block-Level Sizing**: Fast POSIX `fts` traversal using allocated disk blocks (`st_blocks * 512`), handling APFS sparse files, iCloud dataless files, hard-link deduplication, and symlink isolation.
+- **Plain-Language Inspector & Drill-Down**: Every item explains *what it is*, *why macOS counts it under System Data*, and *what happens if trashed*, plus an interactive subfolder browser and Reveal in Finder.
+- **Safety-First Guardrails**:
+  - 3-tier safety ratings: **Safe to Clean**, **Review First**, and **Inspect Only (Locked)**
+  - **Trash-Only Cleanup**: Uses `FileManager.trashItem` (reversible via Finder "Put Back") — never permanent `rm -rf`
+  - **`SafetyGuard` Path Protection**: Blocks `/`, `/System`, `/usr`, personal folders, parent `Library` roots, Keychains, Preferences, `chat.db`, `~/Library/Mail`, `.app` bundles, and symlink escapes
+  - **100% Local**: Zero telemetry, zero accounts, zero network calls
 
 ---
 
-## 安裝方式
+## Installation
 
-### 方式一：從 GitHub Releases 下載（推薦）
+### Option 1: Download from GitHub Releases (Recommended)
 
-1. 前往本專案的 [Releases](https://github.com/milkteaokita/ClearLens/releases) 頁面，下載最新版本的 `ClearLens-vX.Y.Z-macOS-arm64.zip`。
-2. 建議先驗證 SHA-256 校驗碼（比對同頁提供的 `SHA256SUMS.txt`）：
+1. Download the latest `ClearLens-vX.Y.Z-macOS-arm64.zip` from [Releases](https://github.com/milkteaokita/ClearLens/releases).
+2. Verify the SHA-256 checksum against `SHA256SUMS.txt`:
    ```bash
    shasum -a 256 ClearLens-v*.zip
    ```
-3. 解壓縮並將 `ClearLens.app` 拖入 `/Applications`。
-4. **首次開啟（未經 Apple Developer ID 公證之開源建置）**：
-   開源版採 Ad-hoc 簽章，macOS Gatekeeper 初次開啟可能會攔截。請執行以下任一步驟：
-   - 終端機移除隔離屬性：
-     ```bash
-     xattr -dr com.apple.quarantine /Applications/ClearLens.app
-     ```
-   - 或前往「系統設定 → 隱私權與安全性」，點擊「仍要打開」。
+3. Unzip and drag `ClearLens.app` into `/Applications`.
+4. **First Launch (Unsigned / Ad-hoc Open-Source Build)**:
+   Because this open-source release is ad-hoc signed rather than Apple Developer ID notarized, macOS Gatekeeper may block first launch. Run:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/ClearLens.app
+   ```
+   Or go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
-### 方式二：從原始碼自行建置
+### Option 2: Build from Source
 
-**系統需求**：macOS 14.0+、Xcode 16+（Swift 6.0+）
+**Requirements**: macOS 14.0+, Xcode 16+ (Swift 6.0+)
 
 ```bash
 git clone https://github.com/milkteaokita/ClearLens.git
 cd ClearLens
 
-# 執行單元測試
+# Run unit tests
 swift test
 
-# 編譯 Release 並打包 dist/ClearLens.app（含圖示與 ad-hoc 簽章）
+# Build release bundle (dist/ClearLens.app with icon, 5 .lproj bundles, ad-hoc signing)
 ./Scripts/bundle_app.sh
 
-# 啟動 App
+# Launch
 open dist/ClearLens.app
 ```
 
 ---
 
-## 權限說明（完整磁碟取用權限）
+## Languages
 
-- **不授權也可使用**：可正常掃描 `~/Library/Caches`、`Application Support`、開發者快取與多數容器。
-- **授權後可完整透視**：macOS TCC 會保護 `~/Library/Mail`、`~/Library/Messages`、`~/Library/Safari` 與 iPhone/iPad 本機備份（`MobileSync/Backup`）。若要完整分析這些項目，請開啟：
-  **系統設定 → 隱私權與安全性 → 完整磁碟取用權限**，加入並勾選 `ClearLens`，接著在 App 內按 `⌘R` 重新掃描。
+ClearLens ships with **5 built-in languages**: **English**, **繁體中文**, **日本語**, **简体中文**, and **한국어**.
+
+- **Automatic**: Follows your current macOS language out of the box.
+- **In-App Instant Switch**: Use the **Globe** button in the toolbar, menu bar (`Scan & Clean → Language`), or **Settings (`⌘,`)** to switch immediately without restarting.
+- **macOS System Settings**: ClearLens includes native `.lproj` bundles and `CFBundleLocalizations`, so you can also set a per-app language in **System Settings → General → Language & Region → Applications**.
 
 ---
 
-## Release 發佈流程
+## Permissions (Full Disk Access)
 
-### 自動發佈（GitHub Actions，推薦）
+- **Works without Full Disk Access**: Scans `~/Library/Caches`, `Application Support`, developer caches, and most containers normally.
+- **Recommended for full visibility**: macOS TCC restricts `~/Library/Mail`, `~/Library/Messages`, `~/Library/Safari`, and `MobileSync/Backup`. Enable ClearLens under **System Settings → Privacy & Security → Full Disk Access**, then press `⌘R` to rescan.
 
-推送符合 `v*` 格式的語意化版本 Tag 即可觸發 `.github/workflows/release.yml`：
+---
+
+## Release Workflow
+
+### Automated Release (GitHub Actions)
+
+Push a semantic version tag matching `v*` to trigger [`.github/workflows/release.yml`](./.github/workflows/release.yml):
 
 ```bash
-git tag -a v1.0.0 -m "Release v1.0.0"
-git push origin v1.0.0
+git tag -a v1.1.0 -m "Release v1.1.0"
+git push origin v1.1.0
 ```
 
-GitHub Actions 會在 `macos-15` 環境自動完成：
-1. 執行 `swift test` 驗證核心安全與掃描邏輯
-2. 建置 Release 版 `ClearLens.app`
-3. 使用 `ditto` 封裝為 `ClearLens-<tag>-macOS-<arch>.zip` 並產生 `SHA256SUMS.txt`
-4. 自動建立 GitHub Release 並附上壓縮檔與校驗碼
+GitHub Actions runs `swift test`, packages `ClearLens-<tag>-macOS-<arch>.zip` via `ditto`, generates `SHA256SUMS.txt`, and publishes/updates the GitHub Release.
 
-### 本地打包 Release 產物
+### Local Release Packaging
 
 ```bash
-./Scripts/package_release.sh v1.0.0
+./Scripts/package_release.sh v1.1.0
 ```
 
-產物輸出於 `dist/ClearLens-v1.0.0-macOS-arm64.zip` 與 `dist/SHA256SUMS.txt`。
+Outputs `dist/ClearLens-v1.1.0-macOS-arm64.zip` and `dist/SHA256SUMS.txt`.
 
 ---
 
-## 免責條款（Disclaimer）
+## Disclaimer
 
-1. **現狀提供（AS IS）**：本軟體依 [MIT License](./LICENSE) 開源釋出，依「現狀」提供，**不附帶任何明示或默示之擔保**（包含但不限於適售性、特定用途適用性及不侵權擔保）。
-2. **使用者自行承擔風險**：磁碟清理屬於本機檔案系統操作。儘管 ClearLens 僅採用「移至 macOS 垃圾桶」模式並內建 `SafetyGuard` 受保護路徑防呆，**仍無法涵蓋所有第三方軟體的客製化資料存放行為**。
-3. **清理前請確認並備份**：
-   - 針對標示為「**謹慎確認**」的項目（如 `Application Support`、沙盒容器、Docker 磁碟、本地 AI 模型、訊息附件與 iOS 備份），請務必先透過檢視器或「在 Finder 顯示」確認內容。
-   - 執行任何清理前，建議確保重要資料已有 **Time Machine 或雲端備份**。
-   - 清理後建議先開啟常用軟體確認運作正常，再手動清空垃圾桶。
-4. **責任限制**：在任何情況下，作者或貢獻者均不對因使用或無法使用本軟體所導致之任何直接、間接、附帶、特殊或衍生性損害（包含但不限於資料遺失、軟體設定重置或系統異常）承擔賠償責任。
+1. **Provided "AS IS"**: Licensed under the [MIT License](./LICENSE) without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, or non-infringement.
+2. **Use at Your Own Risk**: Disk cleanup operates on local files. Although ClearLens only moves items to macOS Trash and enforces `SafetyGuard` path protections, it cannot account for every third-party application's custom storage behavior.
+3. **Review & Back Up First**:
+   - Carefully inspect items marked **Review First** (e.g., Application Support, sandbox containers, Docker disks, local AI models, message attachments, iOS backups) before trashing.
+   - Maintain a current **Time Machine** or cloud backup of important data before cleaning.
+   - Verify your apps work properly before emptying Trash.
+4. **Limitation of Liability**: In no event shall the authors or contributors be liable for any direct, indirect, incidental, special, or consequential damages (including data loss, reset app preferences, or system issues) arising from use of this software.
 
 ---
 
-## 相關文件
+## More Documentation
 
-- [授權條款（MIT）](./LICENSE)
-- [安全政策（Security Policy）](./SECURITY.md)
-- [貢獻指南（Contributing）](./CONTRIBUTING.md)
-- [更新日誌（Changelog）](./CHANGELOG.md)
+- [MIT License](./LICENSE)
+- [Security Policy](./SECURITY.md)
+- [Contributing Guide](./CONTRIBUTING.md)
+- [Changelog](./CHANGELOG.md)

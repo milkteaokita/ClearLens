@@ -84,23 +84,24 @@ public struct TrashCleaner: Sendable {
     }
 
     /// Moves all approved items to Trash, rejecting any protected/inspect-only/virtual item.
-    public func moveToTrash(items: [ScannedItem]) async -> CleanReport {
-        await Task.detached(priority: .userInitiated) {
+    public func moveToTrash(items: [ScannedItem], language: AppLanguage = .system) async -> CleanReport {
+        let lang = language.resolved()
+        return await Task.detached(priority: .userInitiated) {
             var results: [CleanItemResult] = []
             results.reserveCapacity(items.count)
 
             for item in items {
-                let verdict = safetyGuard.validate(item: item)
+                let verdict = safetyGuard.validate(item: item, language: lang)
                 switch verdict {
                 case .blocked(let reason):
                     results.append(CleanItemResult(item: item, status: .blocked(reason: reason)))
                 case .allowed:
                     guard let url = item.url else {
-                        results.append(CleanItemResult(item: item, status: .blocked(reason: "項目沒有對應檔案路徑。")))
+                        results.append(CleanItemResult(item: item, status: .blocked(reason: L10n.t("guard.no_path", lang: lang))))
                         continue
                     }
                     guard FileManager.default.fileExists(atPath: url.path) else {
-                        results.append(CleanItemResult(item: item, status: .failed(errorMessage: "檔案已不存在或已被移除。")))
+                        results.append(CleanItemResult(item: item, status: .failed(errorMessage: L10n.t("clean.missing_file", lang: lang))))
                         continue
                     }
                     do {

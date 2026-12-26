@@ -24,7 +24,6 @@ public struct SafetyGuard: Sendable {
         let home = Self.normalizePath(homeDirectory.path)
         self.homePath = home
 
-        // Paths that must NEVER be trashed themselves (even if their individual children may be vetted).
         let exact: [String] = [
             "/",
             "/System",
@@ -77,7 +76,6 @@ public struct SafetyGuard: Sendable {
         ]
         self.protectedExactPaths = Set(exact.map(Self.normalizePath))
 
-        // Prefixes where neither the directory nor ANY descendant may ever be trashed.
         let prefixes: [String] = [
             "/System",
             "/usr",
@@ -150,16 +148,16 @@ public struct SafetyGuard: Sendable {
     }
 
     /// Validates a single URL (both raw standardized path and symlink-resolved path).
-    public func validate(url: URL) -> SafetyVerdict {
+    public func validate(url: URL, language: AppLanguage = .system) -> SafetyVerdict {
         guard url.isFileURL else {
-            return .blocked(reason: "僅允許操作本機檔案路徑。")
+            return .blocked(reason: L10n.t("guard.local_only", lang: language))
         }
 
         let rawPath = Self.normalizePath(url.standardizedFileURL.path)
         let resolvedPath = Self.normalizePath(url.resolvingSymlinksInPath().standardizedFileURL.path)
 
         for candidate in [rawPath, resolvedPath] {
-            if let verdict = checkSinglePath(candidate) {
+            if let verdict = checkSinglePath(candidate, language: language) {
                 return verdict
             }
         }
@@ -168,17 +166,19 @@ public struct SafetyGuard: Sendable {
     }
 
     /// Validates a `ScannedItem` before moving to Trash.
-    public func validate(item: ScannedItem) -> SafetyVerdict {
+    public func validate(item: ScannedItem, language: AppLanguage = .system) -> SafetyVerdict {
         if item.isVirtual {
-            return .blocked(reason: "此項目屬於系統動態管理的虛擬空間，無法直接移至垃圾桶。")
+            return .blocked(reason: L10n.t("guard.virtual_item", lang: language))
         }
         if !item.safetyLevel.canMoveToTrash {
-            return .blocked(reason: "此項目被標記為「\(item.safetyLevel.displayName)」，僅供檢視以保護系統安全。")
+            return .blocked(
+                reason: L10n.f("guard.inspect_only", lang: language, item.safetyLevel.displayName(in: language))
+            )
         }
         guard let url = item.url else {
-            return .blocked(reason: "此項目沒有對應的實體檔案路徑。")
+            return .blocked(reason: L10n.t("guard.no_path", lang: language))
         }
-        return validate(url: url)
+        return validate(url: url, language: language)
     }
 
     /// Returns true if a path should be forced to `.inspectOnly` during scanning.
@@ -186,30 +186,30 @@ public struct SafetyGuard: Sendable {
         !validate(url: url).isAllowed
     }
 
-    private func checkSinglePath(_ path: String) -> SafetyVerdict? {
+    private func checkSinglePath(_ path: String, language: AppLanguage) -> SafetyVerdict? {
         if path.isEmpty || path == "/" {
-            return .blocked(reason: "禁止刪除系統根目錄。")
+            return .blocked(reason: L10n.t("guard.root_dir", lang: language))
         }
 
         if protectedExactPaths.contains(path) {
-            return .blocked(reason: "受保護的系統或核心父目錄：\(path)")
+            return .blocked(reason: L10n.f("guard.protected_parent", lang: language, path))
         }
 
         for prefix in protectedPrefixes {
             if path == prefix || path.hasPrefix(prefix + "/") {
-                return .blocked(reason: "位於受保護區域（\(prefix)），禁止自動清理。")
+                return .blocked(reason: L10n.f("guard.protected_prefix", lang: language, prefix))
             }
         }
 
         let url = URL(fileURLWithPath: path)
         let ext = url.pathExtension.lowercased()
         if !ext.isEmpty && protectedExtensions.contains(ext) {
-            return .blocked(reason: "受保護的封裝或資料庫類型（.\(ext)），請透過系統工具管理。")
+            return .blocked(reason: L10n.f("guard.protected_ext", lang: language, ext))
         }
 
         let filename = url.lastPathComponent
         if protectedFilenames.contains(filename) {
-            return .blocked(reason: "受保護的關鍵系統或資料庫檔案（\(filename)）。")
+            return .blocked(reason: L10n.f("guard.protected_file", lang: language, filename))
         }
 
         return nil

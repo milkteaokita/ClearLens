@@ -1,0 +1,501 @@
+/* ClearLens Localization — English (en) */
+
+/* App & Window */
+"app.window_title" = "ClearLens — macOS System Data Inspector & Safe Cleaner";
+"app.menu.scan_clean" = "Scan & Clean";
+"app.menu.rescan" = "Rescan Disk";
+"app.menu.select_all_safe" = "Select All Safe Items";
+"app.menu.clear_selection" = "Clear Selection";
+"app.menu.toggle_inspector" = "Toggle Inspector Panel";
+"app.menu.open_trash" = "Open Trash in Finder";
+"app.menu.open_fda" = "Open Full Disk Access Settings";
+"app.menu.language" = "Language";
+"app.menu.system_language_settings" = "Open macOS Language & Region Settings…";
+
+/* Language & Settings */
+"lang.system_auto" = "Follow System (Auto)";
+"lang.system_auto_detail" = "Follow System (%@)";
+"settings.title" = "ClearLens Settings";
+"settings.section.language" = "Display Language";
+"settings.language.picker_label" = "App Language";
+"settings.language.in_app_help" = "Switch language immediately inside ClearLens without restarting. Choosing \"Follow System\" automatically tracks your macOS language and any per-app override configured in System Settings.";
+"settings.language.macos_title" = "macOS System Settings Integration";
+"settings.language.macos_desc" = "You can also set ClearLens's language individually in macOS System Settings → General → Language & Region → Applications.";
+"settings.language.open_macos_button" = "Open macOS Language & Region Settings";
+"settings.language.current_effective" = "Active language: %@";
+
+/* Safety Levels */
+"safety.safe.name" = "Safe to Clean";
+"safety.safe.short" = "Safe";
+"safety.safe.guidance" = "Caches, logs, or rebuildable temporary data. Moving these to Trash won't affect personal files; apps automatically regenerate them as needed.";
+"safety.caution.name" = "Review First";
+"safety.caution.short" = "Caution";
+"safety.caution.guidance" = "May include app sign-in state, offline data, model caches, message attachments, or device backups. Inspect subfolders or reveal in Finder before trashing.";
+"safety.inspect.name" = "Inspect Only";
+"safety.inspect.short" = "Protected";
+"safety.inspect.guidance" = "System-managed areas, critical databases, or items best managed via macOS built-in tools. ClearLens locks these from one-click deletion to keep your Mac safe.";
+
+/* SafetyGuard */
+"guard.local_only" = "Only local file paths are permitted.";
+"guard.virtual_item" = "This item represents dynamically managed system space and cannot be moved to Trash.";
+"guard.inspect_only" = "This item is marked \"%@\" and is inspect-only to protect your system.";
+"guard.no_path" = "This item has no corresponding file path on disk.";
+"guard.root_dir" = "Deleting the filesystem root is strictly prohibited.";
+"guard.protected_parent" = "Protected system or core parent directory: %@";
+"guard.protected_prefix" = "Located inside a protected zone (%@); automated cleanup is blocked.";
+"guard.protected_ext" = "Protected package or library type (.%@); manage it via its own app or macOS.";
+"guard.protected_file" = "Protected critical system or database file (%@).";
+
+/* Categories */
+"category.appCaches.title" = "App Caches";
+"category.appCaches.subtitle" = "Browser and application temporary caches in ~/Library/Caches";
+"category.appCaches.why" = "macOS Storage Settings does not count ~/Library/Caches under Applications—instead it lumps everything into System Data / Other, often growing to tens of gigabytes.";
+
+"category.developerCaches.title" = "Developer & Tool Caches";
+"category.developerCaches.subtitle" = "Xcode, Simulators, Homebrew, Docker, and package manager caches";
+"category.developerCaches.why" = "Xcode build intermediates (DerivedData), iOS Simulator images, package caches, and Docker virtual disks are not regular documents, so macOS files them all under System Data.";
+
+"category.applicationSupport.title" = "Application Support";
+"category.applicationSupport.subtitle" = "App support data and leftover folders in ~/Library/Application Support";
+"category.applicationSupport.why" = "Offline caches, plugins, app databases, and orphaned folders left behind by uninstalled apps in Application Support are all counted toward System Data.";
+
+"category.appContainers.title" = "App Sandbox Containers";
+"category.appContainers.subtitle" = "Sandboxed app data in ~/Library/Containers & Group Containers";
+"category.appContainers.why" = "Mac App Store and sandboxed apps store data and caches inside Containers (many named with opaque UUIDs on macOS Sequoia), which System Settings never breaks down.";
+
+"category.logsAndDiagnostics.title" = "Logs & Diagnostics";
+"category.logsAndDiagnostics.subtitle" = "Application logs, crash records, and diagnostic reports";
+"category.logsAndDiagnostics.why" = "Runtime logs and crash reports accumulate over time inside Library/Logs and are silently added to System Data.";
+
+"category.messagesMailBackups.title" = "Mail, Messages & Backups";
+"category.messagesMailBackups.subtitle" = "Local iOS backups, message attachments, mail data, and saved states";
+"category.messagesMailBackups.why" = "Local iPhone/iPad backups, message media attachments, and offline Mail archives frequently account for huge chunks of System Data / Other.";
+
+"category.systemAndShared.title" = "System & Shared Space";
+"category.systemAndShared.subtitle" = "Shared caches, update staging, and temp directories in /Library";
+"category.systemAndShared.why" = "System-wide caches, macOS update downloads, and /private/var/folders runtime temp files are shared across accounts and grouped into System Data.";
+
+"category.snapshotsAndPurgeable.title" = "Snapshots & Purgeable";
+"category.snapshotsAndPurgeable.subtitle" = "Time Machine local snapshots and APFS purgeable space";
+"category.snapshotsAndPurgeable.why" = "When Time Machine creates local APFS snapshots without an external backup drive—combined with APFS purgeable space—System Data can suddenly spike by tens of gigabytes.";
+
+/* ScannedItem / Scanner */
+"item.no_single_path" = "Dynamically managed by macOS (no single file path)";
+"scan.stage.prepare" = "Preparing to dissect System Data / Other…";
+"scan.stage.appCaches" = "App Caches (~/Library/Caches)";
+"scan.stage.developerCaches" = "Developer & Tool Caches";
+"scan.stage.applicationSupport" = "Application Support";
+"scan.stage.appContainers" = "App Sandbox & Group Containers";
+"scan.stage.logsAndDiagnostics" = "Logs & Diagnostics";
+"scan.stage.messagesMailBackups" = "Mail, Messages & Backups";
+"scan.stage.systemAndShared" = "System Shared Space (/Library & Temp)";
+"scan.stage.completed_prefix" = "Completed: %@";
+"scan.stage.snapshots" = "Reading APFS volume metrics & Time Machine local snapshots…";
+"scan.stage.done" = "Scan Complete";
+"scan.stage.analyzing" = "Analyzing System Data / Other…";
+
+/* Virtual Items */
+"virtual.purgeable.name" = "APFS Purgeable Space";
+"virtual.purgeable.subtitle" = "Managed dynamically by macOS; reclaimed automatically when needed";
+"virtual.purgeable.explanation" = "Space marked by APFS as reclaimable on demand, including evicted iCloud local copies, old caches, and some local snapshots. Finder counts it as Available, while Storage Settings often shows it inside System Data.";
+"virtual.purgeable.why" = "macOS keeps these blocks cached for performance until disk space runs low or a large write occurs.";
+"virtual.purgeable.impact" = "Inspect Only: no manual deletion needed—macOS automatically reclaims it when space is needed.";
+"virtual.purgeable.guidance" = "To reclaim space faster, connect your Time Machine backup drive for a backup cycle or restart your Mac.";
+
+"virtual.snapshots.name" = "Time Machine Local Snapshots (%lld)";
+"virtual.snapshots.extra" = " (%lld total)";
+"virtual.snapshots.total_suffix" = " (%lld total)";
+"virtual.snapshots.explanation" = "When Time Machine is enabled without a backup drive attached, macOS stores hourly local APFS snapshots on your SSD. After deleting large files, snapshots temporarily hold onto old blocks, making System Data stay large.";
+"virtual.snapshots.why" = "Local snapshots are APFS filesystem metadata rather than visible folders, so macOS counts them entirely under System Data.";
+"virtual.snapshots.impact" = "Inspect Only: thinning local snapshots requires system-level `tmutil` commands; ClearLens does not delete them automatically in safe mode.";
+"virtual.snapshots.guidance" = "Connect your Time Machine external drive to finish a backup, or run `tmutil thinlocalsnapshots / 10000000000 4` in Terminal to safely thin snapshots.";
+
+/* CLI Developer Targets */
+"cli.npm.title" = "npm Package Cache (~/.npm)";
+"cli.npm.exp" = "Local package archive cache created by Node.js npm installs.";
+"cli.npm.impact" = "Safe to trash; npm automatically re-downloads packages as needed.";
+
+"cli.pnpm.title" = "pnpm Store Cache (~/.pnpm-store)";
+"cli.pnpm.exp" = "Content-addressable pnpm package store accumulating older unused versions.";
+"cli.pnpm.impact" = "Safe to trash; existing node_modules stay intact, though future installs re-download packages.";
+
+"cli.yarn.title" = "Yarn Cache (~/.yarn)";
+"cli.yarn.exp" = "Offline package cache and release files stored by Yarn.";
+"cli.yarn.impact" = "Safe to trash; automatically rebuilt on next install.";
+
+"cli.dotcache.title" = "CLI & AI Tool Cache (~/.cache)";
+"cli.dotcache.exp" = "Shared cache for pip, uv, Hugging Face models, Playwright, pre-commit, and other CLI tools—often tens of gigabytes.";
+"cli.dotcache.impact" = "Generally safe to trash. If it contains large local AI models (e.g. Hugging Face), inspect subfolders first.";
+
+"cli.gradle.title" = "Gradle Build Cache (~/.gradle/caches)";
+"cli.gradle.exp" = "Downloaded libraries and build caches for Android/Java Gradle projects.";
+"cli.gradle.impact" = "Safe to trash; Gradle re-downloads dependencies on next build.";
+
+"cli.maven.title" = "Maven Repository Cache (~/.m2/repository)";
+"cli.maven.exp" = "Cached Java dependencies and historical artifact versions downloaded by Maven.";
+"cli.maven.impact" = "Safe to trash; Maven re-fetches dependencies when building.";
+
+"cli.cargo.title" = "Rust Cargo Registry (~/.cargo/registry)";
+"cli.cargo.exp" = "Downloaded crate source archives and index cache for Rust builds.";
+"cli.cargo.impact" = "Safe to trash; Cargo fetches crates again on next build.";
+
+"cli.cocoapods.title" = "CocoaPods Cache (~/.cocoapods)";
+"cli.cocoapods.exp" = "CocoaPods Specs repository and download caches for Apple development.";
+"cli.cocoapods.impact" = "Safe to trash; rebuilt on next `pod install`.";
+
+"cli.pubcache.title" = "Dart / Flutter Cache (~/.pub-cache)";
+"cli.pubcache.exp" = "Downloaded Flutter and Dart package archives.";
+"cli.pubcache.impact" = "Safe to trash; re-fetched on next `flutter pub get`.";
+
+"cli.gomod.title" = "Go Module Cache (~/go/pkg/mod/cache)";
+"cli.gomod.exp" = "Downloaded Go module zip archives.";
+"cli.gomod.impact" = "Safe to trash; Go re-downloads modules on next build.";
+
+"cli.ollama.title" = "Ollama Local LLM Models (~/.ollama/models)";
+"cli.ollama.exp" = "Downloaded local AI language model weights (typically 4–40 GB each).";
+"cli.ollama.impact" = "Review First: trashing removes downloaded local models; you will need to run `ollama pull` again to use them.";
+
+/* Messages / Mail / Backups / System Targets */
+"ios.backup.device_with_version" = "%@ Backup (iOS %@)";
+"ios.backup.device_only" = "%@ Local Backup";
+"ios.backup.default_device" = "iOS Device";
+"ios.backup.fallback_name" = "iPhone / iPad Local Backup (%@…)";
+"ios.backup.locked_name" = "iPhone / iPad Backups (Full Disk Access Required)";
+"ios.backup.locked_exp" = "This directory is protected by macOS privacy controls. Grant Full Disk Access to inspect individual device backups.";
+"ios.backup.locked_impact" = "Grant permission and rescan to view exact backup sizes and manage them.";
+
+"mail.name" = "Apple Mail Offline Data & Attachments";
+"mail.exp" = "Local message database and downloaded email attachments stored by Apple Mail.";
+"mail.why" = "Mail attachments and index databases can grow very large and are hard to inspect individually in System Settings.";
+"mail.impact" = "Inspect Only: deleting ~/Library/Mail directly risks losing local mail. Manage attachments or purge old mailboxes inside Apple Mail.";
+"mail.guidance" = "Open Apple Mail → Settings → Accounts to adjust Download Attachments, or remove large messages inside Mail.";
+
+"sys.caches.name" = "System Shared Caches (/Library/Caches)";
+"sys.caches.exp" = "System-wide caches shared across all users and third-party drivers.";
+"sys.caches.guidance" = "Inspect Only: restarting your Mac or booting into Safe Mode lets macOS clean stale system caches safely.";
+
+"sys.logs.name" = "System Logs (/Library/Logs)";
+"sys.logs.exp" = "Global logs from system daemons, installers, and diagnostics.";
+"sys.logs.guidance" = "macOS automatically rotates most system logs. Use Reveal in Finder if you need to inspect a specific oversized log.";
+
+"sys.updates.name" = "macOS Update Staging (/Library/Updates)";
+"sys.updates.exp" = "In-progress or leftover macOS software update download files.";
+"sys.updates.guidance" = "macOS normally clears this directory automatically after completing a system update and restarting.";
+
+"sys.appsupport.name" = "Shared System App Data (/Library/Application Support)";
+"sys.appsupport.exp" = "Large libraries shared across all users (e.g., GarageBand/Logic sound libraries, Adobe shared assets, printer drivers).";
+"sys.appsupport.guidance" = "Use Inspect Subfolders to find large shared asset packs and remove unused ones via their official uninstallers.";
+
+"sys.varfolders.name" = "macOS Runtime Temp (/private/var/folders)";
+"sys.varfolders.exp" = "Per-user runtime temporary files and dyld caches used by macOS and running apps.";
+"sys.varfolders.guidance" = "Never delete active temp files manually! Restarting your Mac is the safest way to reclaim space here.";
+
+"sys.shared.impact" = "Inspect Only: system-level directories are locked to prevent accidental app or macOS breakage.";
+
+/* Curated Known Profiles */
+"known.deriveddata.name" = "Xcode Build Cache (DerivedData)";
+"known.deriveddata.exp" = "Project indexes, build intermediates, and SwiftUI preview caches generated by Xcode—often 10–50 GB.";
+"known.deriveddata.why" = "Stored inside ~/Library/Developer, which macOS counts entirely as System Data.";
+"known.deriveddata.impact" = "Completely safe to trash. Xcode will rebuild indexes and products next time you open a project.";
+
+"known.devicesupport.name" = "Xcode Device Symbols (%@)";
+"known.devicesupport.exp" = "Debug symbol files downloaded when connecting physical iPhone/iPad/Watch devices (2–5 GB per OS version).";
+"known.devicesupport.why" = "Stored in ~/Library/Developer/Xcode and counted toward System Data.";
+"known.devicesupport.impact" = "Safe to trash; Xcode automatically re-extracts symbols if you debug that OS version again.";
+
+"known.archives.name" = "Xcode Archives";
+"known.archives.exp" = "Past .xcarchive release builds and dSYM debug symbols uploaded to App Store or distributed.";
+"known.archives.why" = "Stored in ~/Library/Developer/Xcode/Archives and counted toward System Data.";
+"known.archives.impact" = "Review First: keep archives for active production releases if you need dSYMs to symbolicate crash logs.";
+
+"known.simulator.name" = "iOS Simulators (CoreSimulator)";
+"known.simulator.exp" = "Virtual iPhone/iPad simulator disks and test app data managed by Xcode.";
+"known.simulator.why" = "Located in ~/Library/Developer/CoreSimulator and counted toward System Data.";
+"known.simulator.impact" = "Review First: removes installed test apps inside simulators. You can also run `xcrun simctl delete unavailable` to remove obsolete runtimes only.";
+
+"known.homebrew.name" = "Homebrew Download Cache";
+"known.homebrew.exp" = "Cached formula archives and bottle downloads kept by Homebrew.";
+"known.homebrew.why" = "Stored in ~/Library/Caches/Homebrew and counted under System Data.";
+"known.homebrew.impact" = "Safe to trash; does not affect any installed Homebrew packages.";
+
+"known.docker.name" = "Docker Desktop Disk & Containers";
+"known.docker.exp" = "Contains Docker.raw virtual disk storing all local Docker images, containers, and volumes.";
+"known.docker.why" = "Docker stores its virtual disk inside ~/Library/Containers/com.docker.docker, which macOS reports as System Data.";
+"known.docker.impact" = "Review First! Trashing this folder removes all local Docker images and volumes. Prefer running `docker system prune` inside Docker Desktop first.";
+
+"known.chrome.name" = "Google Chrome Cache";
+"known.chrome.exp" = "Cached web images, media buffers, code cache, and update temp files stored by Chrome.";
+"known.chrome.why" = "Browser caches in ~/Library/Caches are lumped into System Data.";
+"known.chrome.impact" = "Safe to trash; bookmarks, passwords, and extensions remain untouched.";
+
+"known.spotify.name" = "Spotify Audio Cache";
+"known.spotify.exp" = "Locally cached audio streams saved by Spotify—often several gigabytes.";
+"known.spotify.why" = "Stored under ~/Library and counted as System Data.";
+"known.spotify.impact" = "Safe to trash; playlists and account are unaffected, tracks re-stream as played.";
+
+"known.slack.cache.name" = "Slack Cache";
+"known.slack.cache.exp" = "Downloaded image previews, thumbnails, and UI caches for Slack.";
+"known.slack.cache.impact" = "Safe to trash; automatically regenerated when you reopen Slack.";
+"known.slack.app.name" = "Slack App Data";
+"known.slack.app.exp" = "Slack workspace caches, Service Workers, and local storage (often several gigabytes).";
+"known.slack.app.impact" = "Review First: you may need to sign back into Slack workspaces; cloud chat history is unaffected.";
+"known.slack.why" = "Electron apps write large Chromium caches into ~/Library, all counted toward System Data.";
+
+"known.discord.cache.name" = "Discord Media Cache";
+"known.discord.app.name" = "Discord App Data";
+"known.discord.exp" = "Cached channel images, GIFs, videos, and UI resources stored by Discord.";
+"known.discord.why" = "Stored under ~/Library and grouped under System Data.";
+"known.discord.cache.impact" = "Safe to trash; account and servers are unaffected.";
+"known.discord.app.impact" = "Review First: requires signing back into Discord; all cloud messages stay intact.";
+
+"known.line.name" = "LINE Sandbox Data & Chat Media";
+"known.line.exp" = "Chat photos, videos, sticker caches, and local message database stored by LINE for Mac.";
+"known.line.why" = "LINE is a sandboxed App Store app storing all data in ~/Library/Containers, which macOS counts as System Data.";
+"known.line.impact" = "Review First! Removing the entire container signs out LINE and deletes unbacked local chat media. Inspect subfolders or clear cache inside LINE Settings instead.";
+
+"known.telegram.name" = "Telegram Media Cache & Data";
+"known.telegram.exp" = "Auto-downloaded group videos, photos, and file caches—frequently 10 GB or more.";
+"known.telegram.why" = "Stored in Group Containers or Application Support and counted as System Data.";
+"known.telegram.impact" = "Review First: cloud chats re-download, but removing the full container signs you out. You can also clear cache inside Telegram → Settings → Data and Storage.";
+
+"known.mobilesync.name" = "iPhone / iPad Local Backups (MobileSync)";
+"known.mobilesync.exp" = "Full local backups of your iPhone or iPad created via Finder/iTunes (often 20–100+ GB each).";
+"known.mobilesync.why" = "Stored in ~/Library/Application Support/MobileSync/Backup and frequently counted under System Data or iOS Files.";
+"known.mobilesync.impact" = "Review First! Deletes this device's local backup. Verify your iCloud backup or keep the newest copy before trashing.";
+
+"known.messages_att.name" = "Messages Local Attachments";
+"known.messages_att.exp" = "Photos, videos, voice memos, and files sent/received in Messages (never touches chat.db text history).";
+"known.messages_att.why" = "Located in ~/Library/Messages/Attachments and can occupy substantial space.";
+"known.messages_att.impact" = "Review First: removes local photo/video attachments from Messages (if Messages in iCloud is enabled, media remains in iCloud).";
+
+"known.savedstate.name" = "Saved Application State";
+"known.savedstate.exp" = "Window size, position, and restore state saved when apps quit.";
+"known.savedstate.why" = "Stored in ~/Library/Saved Application State and counted as System Data.";
+"known.savedstate.impact" = "Safe to trash; apps simply open with default window layout next time.";
+
+"known.adobe.cache.name" = "Adobe Media & Preview Cache";
+"known.adobe.app.name" = "Adobe Application Data";
+"known.adobe.exp" = "Media caches, preview renders, fonts, and support components from Adobe apps (Photoshop, Premiere, etc.).";
+"known.adobe.why" = "Stored inside Library rather than the app bundle, so macOS counts it as System Data.";
+"known.adobe.cache.impact" = "Safe to trash; Adobe regenerates preview caches when projects open.";
+"known.adobe.app.impact" = "Review First: may include plugins, presets, or Creative Cloud components—inspect subfolders first.";
+
+"known.clouddocs.name" = "iCloud Drive Sync Cache (CloudDocs / bird)";
+"known.clouddocs.exp" = "Local staging cache and database managed by macOS iCloud Drive sync.";
+"known.clouddocs.why" = "Managed by the system `bird` daemon and counted toward System Data.";
+"known.clouddocs.impact" = "Protected: never delete manually to avoid iCloud sync conflicts or data loss.";
+"known.clouddocs.guidance" = "Enable \"Optimize Mac Storage\" in System Settings → Apple Account → iCloud to let macOS free local copies automatically.";
+
+"known.protected_override_impact" = "Protected Path: ClearLens automatically locked this item as Inspect Only.";
+
+/* Generic Fallback Profiles */
+"generic.protected.exp" = "Located in a macOS protected or system-managed path required for core functionality.";
+"generic.protected.impact" = "Protected: ClearLens blocks moving this item to Trash; inspect-only.";
+
+"generic.cache.installed.exp" = "Temporary cache files (thumbnails, web assets) generated by \"%@\".";
+"generic.cache.uninstalled.exp" = "Cache directory left behind by \"%@\".";
+"generic.cache.impact" = "Safe to trash: does not affect settings or personal files; regenerated automatically on next launch.";
+
+"generic.logs.exp" = "Runtime, debug, or crash log files recorded for \"%@\".";
+"generic.logs.impact" = "Safe to trash: clearing old logs has zero impact on apps or personal data.";
+
+"generic.dev.exp" = "Build caches and downloaded dependencies stored locally by \"%@\".";
+"generic.dev.impact" = "Usually safe to trash; dependencies will be re-downloaded when needed.";
+
+"generic.appsupport.installed.exp" = "Support folder storing databases, plugins, offline data, or built-in caches for \"%@\".";
+"generic.appsupport.uninstalled.exp" = "No matching app found in Applications—this may be leftover data from an uninstalled app or a background helper.";
+"generic.appsupport.impact" = "Review First: may contain licenses, plugins, offline data, or login sessions. Inspect subfolders or reveal in Finder first.";
+
+"generic.container.installed.exp" = "macOS sandbox container holding caches, preferences, and local storage for \"%@\".";
+"generic.container.uninstalled.exp" = "Sandbox container (%@). No matching installed app detected—may be a system extension or uninstalled app leftover.";
+"generic.container.impact" = "Review First: contains all sandboxed data for this app. To clean only caches, inspect `Data/Library/Caches` inside.";
+
+"generic.messages.exp" = "Mail, message attachment, or device backup data.";
+"generic.messages.impact" = "Review First: ensure you have cloud or secondary backups before moving to Trash.";
+
+"generic.system.exp" = "System-wide shared caches or support data inside /Library or /private/var.";
+"generic.system.impact" = "Inspect Only: protected by permissions or SIP; manage via official uninstallers or macOS updates.";
+
+"generic.snapshot.exp" = "APFS snapshots or purgeable space dynamically managed by macOS.";
+"generic.snapshot.impact" = "Inspect Only: macOS automatically reclaims space when disk capacity runs low.";
+
+/* TrashCleaner & Reports */
+"clean.missing_file" = "File no longer exists or was already moved.";
+"clean.status.trashed" = "Moved safely to Trash (can be Put Back in Finder)";
+"clean.status.blocked" = "Blocked by SafetyGuard: %@";
+"clean.status.failed" = "Could not move: %@";
+"clean.history.trashed_short" = "Moved to Trash";
+"clean.history.blocked_short" = "Blocked: %@";
+"clean.history.failed_short" = "Failed: %@";
+
+/* UI — Sidebar & Navigation */
+"nav.overview" = "System Data Overview";
+"nav.all_items" = "All System Data Items";
+"nav.history" = "Cleanup History";
+"sidebar.section.overview" = "Overview";
+"sidebar.section.breakdown" = "System Data Breakdown";
+"sidebar.section.safety" = "Safety & History";
+"sidebar.item.overview" = "System Data Overview";
+"sidebar.item.all_items" = "All Items";
+"sidebar.item.history" = "Cleanup History";
+"sidebar.snapshots_count" = "%lld";
+"sidebar.footer.title" = "Trash-Only Safe Mode";
+"sidebar.footer.subtitle" = "Protected paths locked · Always reversible";
+
+/* UI — Toolbar */
+"toolbar.scanning_fallback" = "Scanning…";
+"toolbar.stop" = "Stop";
+"toolbar.rescan" = "Rescan";
+"toolbar.rescan_help" = "Rescan System Data / Other (⌘R)";
+"toolbar.limited_access" = "Limited Access";
+"toolbar.limited_access_help" = "Open System Settings to grant Full Disk Access";
+"toolbar.inspector" = "Inspector";
+"toolbar.inspector_help" = "Show or hide detail inspector (⌘⇧I)";
+"toolbar.language_help" = "Switch display language";
+"toolbar.cleaning_overlay" = "Safely moving selected items to Trash…";
+
+/* UI — Permission Banner */
+"banner.fda.title" = "Full Disk Access Not Enabled";
+"banner.fda.desc_with_count" = "%lld protected subdirectories (such as Mail, Messages attachments, iPhone backups, or certain sandbox containers) could not be read. Grant Full Disk Access to reveal all System Data.";
+"banner.fda.desc_generic" = "macOS protects Mail, Messages attachments, Safari, and local iPhone backups. Enable ClearLens under Privacy & Security → Full Disk Access for complete visibility.";
+"banner.fda.open_settings" = "Open System Settings";
+"banner.fda.rescan" = "Rescan";
+"banner.fda.dismiss_help" = "Dismiss banner";
+
+/* UI — Overview */
+"overview.kpi.total.title" = "Dissected System Data";
+"overview.kpi.total.sub" = "Deduplicated across 7 physical categories";
+"overview.kpi.safe.title" = "Safe to Clean";
+"overview.kpi.safe.sub" = "Caches, logs & build temp (Trash-safe)";
+"overview.kpi.safe.action" = "Select All Safe";
+"overview.kpi.caution.title" = "Review First";
+"overview.kpi.caution.sub" = "App support, containers, attachments & backups";
+"overview.kpi.purgeable.title" = "APFS Purgeable & Snapshots";
+"overview.kpi.purgeable.sub_snapshots" = "Includes %lld Time Machine local snapshots";
+"overview.kpi.purgeable.sub_auto" = "Managed & reclaimed automatically by macOS";
+
+"overview.storage.available_of_total" = "%@ available of %@";
+"overview.storage.legend_used" = "Actual Used: %@";
+"overview.storage.legend_purgeable" = "APFS Purgeable: %@";
+"overview.storage.legend_free" = "Strictly Free: %@";
+"overview.storage.breakdown_title" = "System Data / Other Breakdown";
+"overview.storage.analyzed_total" = "Analyzed %@";
+
+"overview.chart.title" = "Space by Category";
+"overview.chart.hint" = "Click any category in the sidebar or chips above to inspect details";
+"overview.chart.empty" = "No System Data items larger than 1 MB found.";
+"overview.chart.axis_gb" = "Size (GB)";
+"overview.chart.axis_category" = "Category";
+
+"overview.top10.title" = "Top 10 Space Consumers";
+"overview.top10.view_all" = "View All Items";
+"overview.top10.empty" = "No items occupying space.";
+
+"overview.scanning.fallback" = "Scanning disk…";
+"overview.scanning.discovered" = "Analyzed %@ so far";
+"overview.scanning.stop" = "Stop Scan";
+
+"overview.welcome.title" = "See Inside macOS \"System Data / Other\"";
+"overview.welcome.desc" = "ClearLens safely dissects ~/Library caches, developer tools, sandbox containers, logs, backups, and Time Machine local snapshots with plain-language explanations and safety ratings.";
+"overview.welcome.cta" = "Start Scan";
+
+/* UI — Category Detail & Rows */
+"category_detail.all.title" = "All System Data Items";
+"category_detail.all.subtitle" = "Complete deduplicated breakdown across all categories";
+"category_detail.count" = "%lld items";
+"category_detail.why_prefix" = "Why it's in System Data: %@";
+"category_detail.search_placeholder" = "Search name, path, or description…";
+"category_detail.filter.all" = "All";
+"category_detail.filter.leftovers" = "Possible Leftovers Only";
+"category_detail.filter.leftovers_help" = "Show only folders with no matching app found in Applications";
+"category_detail.sort.label" = "Sort";
+"category_detail.sort.size" = "Largest First";
+"category_detail.sort.name" = "Name A–Z";
+"category_detail.sort.modified" = "Recently Modified";
+"category_detail.select_safe" = "Select Safe";
+"category_detail.select_safe_help" = "Select all Safe-to-Clean items in this view";
+"category_detail.snapshots.header" = "Detected Time Machine Local Snapshots (%lld)";
+"category_detail.snapshots.note" = "Snapshots are maintained by APFS and shown read-only. Connect your backup drive or run `tmutil thinlocalsnapshots /` in Terminal to thin safely.";
+"category_detail.empty.title" = "No Matching Items";
+"category_detail.empty.desc" = "Try changing the safety filter, clearing the search query, or running a rescan.";
+
+"row.remove_from_queue" = "Remove from cleanup list";
+"row.add_to_queue" = "Add to cleanup list (Move to Trash)";
+"row.locked_help" = "Marked Inspect Only — protected from direct cleanup";
+"row.leftover_badge" = "Possible Leftover";
+"row.leftover_help" = "No matching app found in Applications";
+"row.denied_help" = "%lld subdirectories could not be read due to macOS permissions; actual size may be larger";
+"row.file_count" = "· %@ files";
+"row.inspect_subfolders_help" = "Inspect subfolders inside";
+"row.reveal_finder_help" = "Reveal in Finder";
+"row.system_managed" = "System";
+
+/* UI — Inspector */
+"inspector.leftover_badge" = "Possible Uninstalled App Leftover";
+"inspector.stat.size" = "On Disk";
+"inspector.stat.dynamic" = "Dynamic";
+"inspector.stat.snapshots" = "Snapshots";
+"inspector.stat.files" = "Files";
+"inspector.stat.modified" = "Modified";
+"inspector.cta.selected" = "In Cleanup List (Click to Remove)";
+"inspector.cta.select" = "Add to Cleanup List (Move to Trash)";
+"inspector.locked_notice" = "Protected Item: ClearLens locks this as Inspect Only to prevent accidental data or system loss.";
+"inspector.section.what" = "What is this?";
+"inspector.section.why" = "Why is it under \"System Data / Other\"?";
+"inspector.section.impact" = "Impact of Moving to Trash";
+"inspector.section.guidance" = "Recommended Action";
+"inspector.section.denied" = "Permission Notice";
+"inspector.section.denied_body" = "%lld subdirectories inside could not be read due to macOS privacy restrictions; actual disk usage may be higher.";
+"inspector.section.location" = "Location";
+"inspector.btn.reveal" = "Reveal in Finder";
+"inspector.btn.subfolders" = "Inspect Inside";
+"inspector.btn.copy_path_help" = "Copy full path";
+"inspector.empty.title" = "Select an Item";
+"inspector.empty.desc" = "Click any row on the left to read its explanation, safety rating, and cleanup impact.";
+
+/* UI — Subfolder Sheet */
+"subfolder.title" = "Inspecting: %@";
+"subfolder.subtitle" = "Double-click or tap › on any subfolder to drill down and find space hogs";
+"subfolder.open_current" = "Reveal Current Folder";
+"subfolder.close" = "Close";
+"subfolder.loading" = "Calculating disk usage of child items…";
+"subfolder.empty" = "This folder is empty or unreadable due to permissions.";
+"subfolder.file_count" = "%@ files";
+"subfolder.denied_help" = "Contains %lld permission-restricted paths";
+"subfolder.enter_help" = "Open folder";
+
+/* UI — Bottom Selection Bar */
+"bar.selected_count" = "%lld items selected";
+"bar.estimated_free" = "Estimated %@";
+"bar.safe_count" = "%lld Safe";
+"bar.caution_count" = "%lld Review First";
+"bar.trash_note" = "(Moved to Trash — always reversible)";
+"bar.clear" = "Clear";
+"bar.review_trash" = "Review & Move to Trash…";
+
+/* UI — Confirmation Sheet */
+"confirm.title" = "Confirm Move to Trash";
+"confirm.subtitle" = "%lld items selected · Estimated %@";
+"confirm.guarantee.title" = "Safety Guarantee: Moves to macOS Trash Only (No Permanent Delete)";
+"confirm.guarantee.body" = "If you ever need anything back, open Finder Trash and choose \"Put Back\". Disk space is fully reclaimed once you empty Trash.";
+"confirm.caution.title" = "Includes %lld \"Review First\" items";
+"confirm.caution.body" = "These may contain app login sessions, offline data, attachments, or device backups. Double-check the list below before continuing.";
+"confirm.section.caution" = "Review First Items (%lld)";
+"confirm.section.safe" = "Safe to Clean Items (%lld)";
+"confirm.cancel" = "Cancel";
+"confirm.action" = "Move to Trash (%@)";
+
+/* UI — Clean Result Sheet */
+"result.title" = "Moved to Trash";
+"result.subtitle" = "Successfully moved %lld items · %@";
+"result.tip" = "Items are now safely stored in macOS Trash. Verify your apps run normally before emptying Trash to reclaim physical disk space.";
+"result.open_trash" = "Open Trash in Finder";
+"result.done" = "Done";
+
+/* UI — History View */
+"history.title" = "Session Cleanup History";
+"history.subtitle" = "All items are moved to Trash and remain recoverable until Trash is emptied.";
+"history.open_trash" = "Open Trash";
+"history.empty.title" = "No Cleanup Actions Yet";
+"history.empty.desc" = "Select items and click \"Review & Move to Trash…\" to log cleanup batches here.";
+"history.section_summary" = "%lld moved · %@";

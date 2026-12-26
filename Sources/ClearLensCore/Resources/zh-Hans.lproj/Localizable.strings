@@ -1,0 +1,501 @@
+/* ClearLens Localization — Simplified Chinese (zh-Hans) */
+
+/* App & Window */
+"app.window_title" = "ClearLens — macOS「系统数据 / 其他」透视与安全清理";
+"app.menu.scan_clean" = "扫描与清理";
+"app.menu.rescan" = "重新扫描磁盘";
+"app.menu.select_all_safe" = "勾选全部「安全可清」项目";
+"app.menu.clear_selection" = "清除当前勾选";
+"app.menu.toggle_inspector" = "切换右侧详细说明面板";
+"app.menu.open_trash" = "在访达中打开废纸篓";
+"app.menu.open_fda" = "打开「完全磁盘访问权限」设置";
+"app.menu.language" = "语言 / Language";
+"app.menu.system_language_settings" = "打开 macOS「语言与地区」设置…";
+
+/* Language & Settings */
+"lang.system_auto" = "跟随系统（自动）";
+"lang.system_auto_detail" = "跟随系统（%@）";
+"settings.title" = "ClearLens 设置";
+"settings.section.language" = "显示语言";
+"settings.language.picker_label" = "应用显示语言";
+"settings.language.in_app_help" = "可在应用内即时切换界面与扫描说明语言，无需重启。选择「跟随系统」时，会自动依照 macOS 当前语言或系统设置中的单应用语言显示。";
+"settings.language.macos_title" = "macOS 系统设置联动";
+"settings.language.macos_desc" = "你也可以前往「系统设置 → 通用 → 语言与地区 → 应用程序」单独为 ClearLens 指定偏好语言。";
+"settings.language.open_macos_button" = "打开 macOS 语言与地区设置";
+"settings.language.current_effective" = "当前生效语言：%@";
+
+/* Safety Levels */
+"safety.safe.name" = "安全可清";
+"safety.safe.short" = "安全";
+"safety.safe.guidance" = "属于缓存、日志或可重建的临时数据，移至废纸篓后通常不会影响个人文件，应用下次打开时会自动重新生成。";
+"safety.caution.name" = "谨慎确认";
+"safety.caution.short" = "谨慎";
+"safety.caution.guidance" = "可能包含应用登录状态、离线数据、本地模型、信息附件或设备备份。建议先点击「在访达中显示」或展开子文件夹确认后再决定。";
+"safety.inspect.name" = "仅供查看";
+"safety.inspect.short" = "受保护";
+"safety.inspect.guidance" = "属于 macOS 系统管理区域、核心数据库或需由系统内置工具处理的项目。ClearLens 仅提供空间透视与说明，禁止直接清理以保障系统安全。";
+
+/* SafetyGuard */
+"guard.local_only" = "仅允许操作本地文件路径。";
+"guard.virtual_item" = "此项目属于系统动态管理的虚拟空间，无法直接移至废纸篓。";
+"guard.inspect_only" = "此项目被标记为「%@」，仅供查看以保护系统安全。";
+"guard.no_path" = "此项目没有对应的实体文件路径。";
+"guard.root_dir" = "禁止删除系统根目录。";
+"guard.protected_parent" = "受保护的系统或核心父目录：%@";
+"guard.protected_prefix" = "位于受保护区域（%@），禁止自动清理。";
+"guard.protected_ext" = "受保护的封装或资料库类型（.%@），请通过对应应用或系统工具管理。";
+"guard.protected_file" = "受保护的关键系统或数据库文件（%@）。";
+
+/* Categories */
+"category.appCaches.title" = "应用程序缓存";
+"category.appCaches.subtitle" = "~/Library/Caches 中的浏览器与应用临时缓存";
+"category.appCaches.why" = "macOS 存储空间设置不会将 ~/Library/Caches 归入「应用程序」，而是全部计入「系统数据 / 其他」，长期累积常达数十 GB。";
+
+"category.developerCaches.title" = "开发者与工具缓存";
+"category.developerCaches.subtitle" = "Xcode、模拟器、Homebrew、Docker 与包管理器缓存";
+"category.developerCaches.why" = "Xcode 编译产物 (DerivedData)、iOS 模拟器镜像、包管理器缓存与 Docker 虚拟磁盘均不属于普通文稿，macOS 会全部算进「系统数据」。";
+
+"category.applicationSupport.title" = "应用程序数据";
+"category.applicationSupport.subtitle" = "~/Library/Application Support 的应用支持数据与残留目录";
+"category.applicationSupport.why" = "各软件存放在 Application Support 的离线缓存、插件、数据库以及已卸载应用的遗留文件夹，全都会被归入「系统数据」。";
+
+"category.appContainers.title" = "应用沙盒容器";
+"category.appContainers.subtitle" = "~/Library/Containers 与 Group Containers 沙盒数据";
+"category.appContainers.why" = "Mac App Store 与沙盒化软件会将数据与缓存存入 Containers（在 macOS Sequoia 中许多以 UUID 命名），系统设置不会拆开显示。";
+
+"category.logsAndDiagnostics.title" = "日志与诊断报告";
+"category.logsAndDiagnostics.subtitle" = "应用运行日志、崩溃记录与系统诊断报告";
+"category.logsAndDiagnostics.why" = "应用与后台进程生成的错误日志与崩溃报告会长期堆积在 Library/Logs 中，并计入「系统数据」。";
+
+"category.messagesMailBackups.title" = "邮件、信息与备份";
+"category.messagesMailBackups.subtitle" = "iOS 设备备份、信息附件、邮件数据与窗口状态";
+"category.messagesMailBackups.why" = "本地 iPhone/iPad 备份、信息媒体附件与邮件离线数据常被计入「系统数据」，且极易占用大量空间。";
+
+"category.systemAndShared.title" = "系统共享与临时空间";
+"category.systemAndShared.subtitle" = "/Library 系统共享缓存、更新暂存与系统临时目录";
+"category.systemAndShared.why" = "系统级 /Library 下的共享缓存、系统更新暂存与 /private/var/folders 临时文件由全机共用，统一归入「系统数据」。";
+
+"category.snapshotsAndPurgeable.title" = "本地快照与可清除空间";
+"category.snapshotsAndPurgeable.subtitle" = "时间机器本地快照与 APFS 动态可清除空间";
+"category.snapshotsAndPurgeable.why" = "时间机器在未连接备份硬盘时会在本地创建 APFS 快照，加上系统标记的「可清除空间」，是导致「系统数据」突然暴涨的主要原因之一。";
+
+/* ScannedItem / Scanner */
+"item.no_single_path" = "系统动态管理（无单一文件路径）";
+"scan.stage.prepare" = "准备扫描「系统数据 / 其他」…";
+"scan.stage.appCaches" = "应用程序缓存 (~/Library/Caches)";
+"scan.stage.developerCaches" = "开发者与工具缓存";
+"scan.stage.applicationSupport" = "应用程序支持数据";
+"scan.stage.appContainers" = "应用沙盒与群组容器";
+"scan.stage.logsAndDiagnostics" = "日志与诊断报告";
+"scan.stage.messagesMailBackups" = "邮件、信息附件与设备备份";
+"scan.stage.systemAndShared" = "系统共享空间 (/Library 与临时目录)";
+"scan.stage.completed_prefix" = "已完成：%@";
+"scan.stage.snapshots" = "正在读取 APFS 磁盘状态与时间机器本地快照…";
+"scan.stage.done" = "扫描完成";
+"scan.stage.analyzing" = "正在分析「系统数据 / 其他」…";
+
+/* Virtual Items */
+"virtual.purgeable.name" = "APFS 可清除空间 (Purgeable Space)";
+"virtual.purgeable.subtitle" = "由 macOS 动态管理，需要空间时自动回收";
+"virtual.purgeable.explanation" = "APFS 标记为「按需自动释放」的空间，包括已同步到 iCloud 的本地副本、旧缓存和部分时间机器快照。访达会将其计入「可用空间」，但存储设置常暂时显示在「系统数据」中。";
+"virtual.purgeable.why" = "macOS 为保持性能不会立即覆写这些块，直到磁盘接近写满或需要大量写入时才自动回收。";
+"virtual.purgeable.impact" = "仅供查看：无需手动强制删除，需要空间时 macOS 会自动回收。";
+"virtual.purgeable.guidance" = "如需快速回收，可连接时间机器备份硬盘完成一次备份，或重启 Mac。";
+
+"virtual.snapshots.name" = "时间机器本地快照（%lld 份）";
+"virtual.snapshots.extra" = " 等共 %lld 份";
+"virtual.snapshots.total_suffix" = "（共 %lld 份）";
+"virtual.snapshots.explanation" = "开启时间机器且未连接外接备份盘时，macOS 会在本地 SSD 保留每小时的 APFS 快照。删除大文件后，快照会暂时锁住旧数据块，导致「系统数据」居高不下。";
+"virtual.snapshots.why" = "本地快照属于 APFS 文件系统元数据，不表现为普通文件夹，因此全数被 macOS 计入「系统数据」。";
+"virtual.snapshots.impact" = "仅供查看：清理本地快照需要系统级指令（`tmutil`），ClearLens 在安全模式下不会自动删除。";
+"virtual.snapshots.guidance" = "建议连接时间机器外接硬盘完成备份，或在终端执行 `tmutil thinlocalsnapshots / 10000000000 4` 安全瘦身。";
+
+/* CLI Developer Targets */
+"cli.npm.title" = "npm 包缓存 (~/.npm)";
+"cli.npm.exp" = "Node.js npm 安装依赖时保留的本地缓存文件。";
+"cli.npm.impact" = "安全可清，下次执行 npm install 时会自动重新下载所需依赖。";
+
+"cli.pnpm.title" = "pnpm 全局包缓存 (~/.pnpm-store)";
+"cli.pnpm.exp" = "pnpm 内容寻址包仓库，会累积多个旧项目不再使用的包版本。";
+"cli.pnpm.impact" = "安全可清，不影响已有的 node_modules，但再次安装会重新下载。";
+
+"cli.yarn.title" = "Yarn 缓存 (~/.yarn)";
+"cli.yarn.exp" = "Yarn 包管理器在本地留存的离线缓存与版本文件。";
+"cli.yarn.impact" = "安全可清，下次安装依赖时会自动重建。";
+
+"cli.dotcache.title" = "CLI 与 AI 工具通用缓存 (~/.cache)";
+"cli.dotcache.exp" = "集中存放 pip、uv、Hugging Face 模型、Playwright、pre-commit 等开发工具缓存，常占数十 GB。";
+"cli.dotcache.impact" = "通常安全可清；若包含大型本地 AI 模型（如 Hugging Face），建议先展开子文件夹确认后再清理。";
+
+"cli.gradle.title" = "Gradle 构建缓存 (~/.gradle/caches)";
+"cli.gradle.exp" = "Android / Java 项目使用 Gradle 编译时下载的依赖与缓存。";
+"cli.gradle.impact" = "安全可清，下次构建项目时 Gradle 会自动重新下载。";
+
+"cli.maven.title" = "Maven 本地仓库 (~/.m2/repository)";
+"cli.maven.exp" = "Maven 下载的所有 Java 依赖包与历史版本文件。";
+"cli.maven.impact" = "安全可清，下次构建时会自动重新下载。";
+
+"cli.cargo.title" = "Rust Cargo 包缓存 (~/.cargo/registry)";
+"cli.cargo.exp" = "Rust 编译项目时下载的 crates 源码与索引缓存。";
+"cli.cargo.impact" = "安全可清，重新编译时 Cargo 会按需重新拉取。";
+
+"cli.cocoapods.title" = "CocoaPods 缓存 (~/.cocoapods)";
+"cli.cocoapods.exp" = "iOS/macOS 开发使用的 CocoaPods Specs 索引与缓存。";
+"cli.cocoapods.impact" = "安全可清，下次 `pod install` 会重新同步。";
+
+"cli.pubcache.title" = "Dart / Flutter 包缓存 (~/.pub-cache)";
+"cli.pubcache.exp" = "Flutter 与 Dart 下载的依赖包源码缓存。";
+"cli.pubcache.impact" = "安全可清，下次 `flutter pub get` 会自动拉取。";
+
+"cli.gomod.title" = "Go Module 下载缓存 (~/go/pkg/mod/cache)";
+"cli.gomod.exp" = "Go 语言模块下载压缩包缓存。";
+"cli.gomod.impact" = "安全可清，下次 `go build` 会按需重新下载。";
+
+"cli.ollama.title" = "Ollama 本地大模型 (~/.ollama/models)";
+"cli.ollama.exp" = "通过 Ollama 下载的本地大语言模型权重文件，单个模型常占 4–40 GB。";
+"cli.ollama.impact" = "谨慎确认：移至废纸篓会移除已下载的本地模型，需要重新 `ollama pull` 才能使用。";
+
+/* Messages / Mail / Backups / System Targets */
+"ios.backup.device_with_version" = "%@ 备份 (iOS %@)";
+"ios.backup.device_only" = "%@ 本地备份";
+"ios.backup.default_device" = "iOS 设备";
+"ios.backup.fallback_name" = "iPhone / iPad 本地备份 (%@…)";
+"ios.backup.locked_name" = "iPhone / iPad 本地备份（需完全磁盘访问权限）";
+"ios.backup.locked_exp" = "此文件夹受 macOS 隐私权限保护，开启「完全磁盘访问权限」后即可分析各设备备份大小。";
+"ios.backup.locked_impact" = "需授权后重新扫描才能查看实际大小与清理。";
+
+"mail.name" = "Apple 邮件离线数据与附件 (Mail)";
+"mail.exp" = "Apple 内置「邮件」应用下载的信件数据库与附件文件。";
+"mail.why" = "邮件附件与索引数据库可能占用大量空间且不易在系统设置中逐项查看。";
+"mail.impact" = "仅供查看：直接删除 ~/Library/Mail 会导致本地邮件丢失。请在「邮件」应用中删除大附件或清理旧邮箱。";
+"mail.guidance" = "打开「邮件」→ 设置 → 账户中调整自动下载附件策略，或清理占用较大的旧邮件。";
+
+"sys.caches.name" = "系统共享缓存 (/Library/Caches)";
+"sys.caches.exp" = "全机跨用户共用的系统与第三方驱动缓存文件。";
+"sys.caches.guidance" = "系统级目录建议仅供查看；重启 Mac 或进入安全模式时 macOS 会自动清理过期系统缓存。";
+
+"sys.logs.name" = "系统级日志 (/Library/Logs)";
+"sys.logs.exp" = "系统服务、安装程序与诊断报告产生的全局日志。";
+"sys.logs.guidance" = "大多数旧日志会由 macOS 定期轮转清理；如需检查可点击「在访达中显示」。";
+
+"sys.updates.name" = "macOS 更新下载暂存 (/Library/Updates)";
+"sys.updates.exp" = "下载中或尚未清理的 macOS 与系统组件更新文件。";
+"sys.updates.guidance" = "完成系统更新并重启后，macOS 通常会自动清理该目录。";
+
+"sys.appsupport.name" = "全机共享软件数据 (/Library/Application Support)";
+"sys.appsupport.exp" = "全机账户共享的大型素材库（如 GarageBand / Logic 音色库、Adobe 共享组件、打印机驱动）。";
+"sys.appsupport.guidance" = "建议点击「展开内部」查找占用空间的素材库，并通过对应软件官方管理工具移除。";
+
+"sys.varfolders.name" = "macOS 运行期临时目录 (/private/var/folders)";
+"sys.varfolders.exp" = "macOS 与各应用运行期间使用的每用户临时目录与 dyld 缓存。";
+"sys.varfolders.guidance" = "切勿手动删除运行中的临时文件！重启 Mac 是回收此区域空间最安全的方式。";
+
+"sys.shared.impact" = "仅供查看：系统级目录受严格保护，防止手动误删导致应用损坏或系统异常。";
+
+/* Curated Known Profiles */
+"known.deriveddata.name" = "Xcode 编译缓存 (DerivedData)";
+"known.deriveddata.exp" = "Xcode 构建项目时产生的索引、编译中间文件与预览缓存，长期累积常达 10–50 GB。";
+"known.deriveddata.why" = "Xcode 开发缓存位于 ~/Library/Developer，macOS 会全部计入「系统数据」。";
+"known.deriveddata.impact" = "移至废纸篓完全安全；下次在 Xcode 打开项目时会自动重新编译并建立索引。";
+
+"known.devicesupport.name" = "Xcode 设备调试符号 (%@)";
+"known.devicesupport.exp" = "连接真机 iPhone / iPad / Apple Watch 调试时下载的旧系统符号文件，每个版本常占 2–5 GB。";
+"known.devicesupport.why" = "存放在 ~/Library/Developer/Xcode，全数归入「系统数据」。";
+"known.devicesupport.impact" = "安全可清；未来若再次连接同版本设备调试，Xcode 会自动重新提取所需符号。";
+
+"known.archives.name" = "Xcode 归档构建包 (Archives)";
+"known.archives.exp" = "过往打包上传 App Store 或发布用的 .xcarchive 归档（含 dSYM 调试符号）。";
+"known.archives.why" = "位于 ~/Library/Developer/Xcode/Archives，常占用大量「系统数据」空间。";
+"known.archives.impact" = "谨慎确认：若仍需对已上线版本做崩溃符号化分析，建议保留最新正式版归档。";
+
+"known.simulator.name" = "iOS 模拟器数据 (CoreSimulator)";
+"known.simulator.exp" = "Xcode 创建的各版本 iPhone / iPad 模拟器镜像及其内部安装的测试应用数据。";
+"known.simulator.why" = "位于 ~/Library/Developer/CoreSimulator，全部算作「系统数据」。";
+"known.simulator.impact" = "谨慎确认：清理后模拟器内测试应用与数据会重置；也可用 `xcrun simctl delete unavailable` 仅清除失效模拟器。";
+
+"known.homebrew.name" = "Homebrew 下载缓存";
+"known.homebrew.exp" = "使用 Homebrew 安装或更新软件时保留的旧压缩包与 bottles 缓存。";
+"known.homebrew.why" = "位于 ~/Library/Caches/Homebrew，macOS 将其计入「系统数据」。";
+"known.homebrew.impact" = "安全可清，不会影响任何已安装的 Homebrew 工具或软件包。";
+
+"known.docker.name" = "Docker Desktop 虚拟磁盘与容器数据";
+"known.docker.exp" = "包含 Docker.raw 虚拟磁盘镜像，存放所有本地 Docker images、containers 与 volumes。";
+"known.docker.why" = "Docker 将虚拟磁盘存放在 ~/Library/Containers/com.docker.docker，全部显示在「系统数据」。";
+"known.docker.impact" = "谨慎确认！直接删除整个文件夹会清除所有本地 Docker 镜像与数据卷。建议优先在 Docker Desktop 中运行 `docker system prune` 瘦身。";
+
+"known.chrome.name" = "Google Chrome 浏览器缓存";
+"known.chrome.exp" = "Chrome 保存的网页图片、音视频缓冲、代码缓存与更新暂存。";
+"known.chrome.why" = "浏览器缓存存放在 ~/Library/Caches，macOS 统一归入「系统数据」。";
+"known.chrome.impact" = "安全可清，不会删除书签、密码或扩展程序；下次访问网页时会自动重新缓存。";
+
+"known.spotify.name" = "Spotify 流媒体音乐缓存";
+"known.spotify.exp" = "Spotify 播放音乐时在本地暂存的音频文件，容易膨胀至数 GB。";
+"known.spotify.why" = "位于 ~/Library 缓存区，被归类为「系统数据」。";
+"known.spotify.impact" = "安全可清，不影响歌单与账号，再次播放时会自动重新加载。";
+
+"known.slack.cache.name" = "Slack 缓存数据";
+"known.slack.cache.exp" = "Slack 下载的图片、预览缩略图与界面缓存。";
+"known.slack.cache.impact" = "安全可清，重新打开 Slack 后会自动重建。";
+"known.slack.app.name" = "Slack 应用数据";
+"known.slack.app.exp" = "Slack 的工作区缓存、Service Worker 与本地存储数据（常达数 GB）。";
+"known.slack.app.impact" = "谨慎确认：移至废纸篓后可能需要重新登录 Slack 工作区，云端消息记录不会丢失。";
+"known.slack.why" = "Electron 应用会将大量 Chromium 缓存写入 Library，全部计入「系统数据」。";
+
+"known.discord.cache.name" = "Discord 媒体缓存";
+"known.discord.app.name" = "Discord 应用数据";
+"known.discord.exp" = "Discord 浏览频道时暂存的图片、GIF、视频与界面缓存。";
+"known.discord.why" = "存放在 ~/Library 下，macOS 将其计入「系统数据」。";
+"known.discord.cache.impact" = "安全可清，不影响账号与服务器记录。";
+"known.discord.app.impact" = "谨慎确认：移除后需重新登录 Discord 账号，所有云端聊天记录均不受影响。";
+
+"known.line.name" = "LINE 沙盒数据与聊天媒体";
+"known.line.exp" = "Mac 版 LINE 保存的聊天图片、视频、贴图缓存与本地消息数据库。";
+"known.line.why" = "LINE 属于 Mac App Store 沙盒应用，所有数据存放在 ~/Library/Containers，系统设置归入「系统数据」。";
+"known.line.impact" = "谨慎确认！移除整个容器会退出登录并删除未备份的本地聊天媒体；建议先展开子文件夹只清理 Cache 或在 LINE 设置中清除缓存。";
+
+"known.telegram.name" = "Telegram 媒体缓存与数据";
+"known.telegram.exp" = "Telegram 自动下载的群组视频、图片与文件缓存，经常占用 10 GB 以上。";
+"known.telegram.why" = "存放在群组容器或 Application Support 中，被 macOS 归入「系统数据」。";
+"known.telegram.impact" = "谨慎确认：云端对话可重新下载，但删除整个容器需重新登录；也可在 Telegram「设置 → 数据与存储」中单独清理缓存。";
+
+"known.mobilesync.name" = "iPhone / iPad 本地备份 (MobileSync)";
+"known.mobilesync.exp" = "通过访达 / iTunes 备份到此 Mac 的 iPhone 或 iPad 整机备份，单份常占 20–100+ GB。";
+"known.mobilesync.why" = "存放在 ~/Library/Application Support/MobileSync/Backup，常归入「iOS 文件」或「系统数据」。";
+"known.mobilesync.impact" = "谨慎确认！删除会移除对应设备的本地备份。建议确认 iCloud 备份正常或保留最新一份后再清理。";
+
+"known.messages_att.name" = "「信息 (Messages)」本地附件缓存";
+"known.messages_att.exp" = "iMessage / 短信收发的照片、视频、语音与文件附件（不触碰 chat.db 文本记录库）。";
+"known.messages_att.why" = "位于 ~/Library/Messages/Attachments，容易占用大量本地空间。";
+"known.messages_att.impact" = "谨慎确认：移至废纸篓会移除本地照片与视频附件（若已开启 iCloud 信息，仍可从云端查看）。";
+
+"known.savedstate.name" = "应用窗口恢复状态 (Saved Application State)";
+"known.savedstate.exp" = "记录各应用关闭前的窗口大小、位置与打开状态。";
+"known.savedstate.why" = "存放在 ~/Library/Saved Application State，全部计入「系统数据」。";
+"known.savedstate.impact" = "安全可清；应用下次打开时仅按默认窗口位置启动，不影响任何文档或设置。";
+
+"known.adobe.cache.name" = "Adobe 媒体与预览缓存";
+"known.adobe.app.name" = "Adobe 应用数据";
+"known.adobe.exp" = "Photoshop / Premiere / After Effects 等 Adobe 软件产生的媒体缓存、字体与支持组件。";
+"known.adobe.why" = "存放在 Library 下，不计入主程序体积而全部算作「系统数据」。";
+"known.adobe.cache.impact" = "安全可清，打开项目时 Adobe 会重新生成预览缓存。";
+"known.adobe.app.impact" = "谨慎确认：可能包含插件、预设或 Creative Cloud 组件，建议先在访达中检查子文件夹。";
+
+"known.clouddocs.name" = "iCloud 云盘同步缓存 (CloudDocs / bird)";
+"known.clouddocs.exp" = "macOS 管理 iCloud 云盘同步所需的本地暂存与数据库。";
+"known.clouddocs.why" = "由系统后台服务 bird 管理，常被计入「系统数据」。";
+"known.clouddocs.impact" = "受保护项目：禁止手动删除，以免造成 iCloud 云盘同步冲突或文件丢失。";
+"known.clouddocs.guidance" = "可在「系统设置 → Apple 账户 → iCloud」中开启「优化 Mac 存储空间」，由系统自动释放本地副本。";
+
+"known.protected_override_impact" = "受保护路径：ClearLens 已自动锁定为「仅供查看」。";
+
+/* Generic Fallback Profiles */
+"generic.protected.exp" = "此目录位于 macOS 受保护或系统管理的路径，用于维持系统与核心服务运行。";
+"generic.protected.impact" = "受保护项目：ClearLens 禁止移至废纸篓，仅供查看空间占用来源。";
+
+"generic.cache.installed.exp" = "「%@」运行时产生的临时缓存文件（如缩略图、网络资源缓存）。";
+"generic.cache.uninstalled.exp" = "应用程序（%@）留下的缓存文件夹。";
+"generic.cache.impact" = "安全可清：移至废纸篓后通常不影响数据与设置，软件下次启动时按需重建。";
+
+"generic.logs.exp" = "记录「%@」运行历程、调试信息或崩溃堆栈的日志文件。";
+"generic.logs.impact" = "安全可清：清除旧日志不会影响软件功能与个人文件。";
+
+"generic.dev.exp" = "开发工具或包管理器（%@）在本地留存的构建缓存与下载依赖。";
+"generic.dev.impact" = "通常安全可清：下次构建项目或安装依赖时会自动重新下载。";
+
+"generic.appsupport.installed.exp" = "「%@」存放配置数据库、插件、离线数据或内置缓存的支持目录。";
+"generic.appsupport.uninstalled.exp" = "当前未在「应用程序」文件夹中检测到对应主程序，可能是已卸载软件的残留数据或后台工具组件。";
+"generic.appsupport.impact" = "谨慎确认：可能包含软件许可、插件、离线数据或登录状态。建议先展开子文件夹或在访达中确认后再移至废纸篓。";
+
+"generic.container.installed.exp" = "「%@」的 macOS 沙盒数据容器，集中存放该应用的缓存、偏好设置与本地数据库。";
+"generic.container.uninstalled.exp" = "沙盒容器（%@）。未检测到对应已安装主程序，可能为系统扩展或已卸载应用的遗留容器。";
+"generic.container.impact" = "谨慎确认：整个容器包含该应用的全部沙盒数据。如只想清缓存，建议展开检查 `Data/Library/Caches`。";
+
+"generic.messages.exp" = "邮件、信息附件或设备备份相关数据。";
+"generic.messages.impact" = "谨慎确认：请先确认云端或其他设备留有备份后再决定是否移至废纸篓。";
+
+"generic.system.exp" = "位于系统级 /Library 或 /private/var 的跨账户共享缓存与支持文件。";
+"generic.system.impact" = "仅供查看：系统级文件受权限或 SIP 保护，建议通过对应软件官方卸载工具或 macOS 系统更新流程释放。";
+
+"generic.snapshot.exp" = "macOS APFS 文件系统与时间机器动态管理的快照或可清除空间。";
+"generic.snapshot.impact" = "仅供查看：磁盘空间不足时 macOS 会自动回收部分空间，或通过系统内置时间机器工具管理。";
+
+/* TrashCleaner & Reports */
+"clean.missing_file" = "文件已不存在或已被移除。";
+"clean.status.trashed" = "已安全移至废纸篓（可在废纸篓放回原处）";
+"clean.status.blocked" = "安全防呆拦截：%@";
+"clean.status.failed" = "无法移动：%@";
+"clean.history.trashed_short" = "已移至废纸篓";
+"clean.history.blocked_short" = "拦截：%@";
+"clean.history.failed_short" = "失败：%@";
+
+/* UI — Sidebar & Navigation */
+"nav.overview" = "系统数据总览";
+"nav.all_items" = "全部「系统数据 / 其他」项目";
+"nav.history" = "清理记录";
+"sidebar.section.overview" = "总览";
+"sidebar.section.breakdown" = "「系统数据 / 其他」拆解";
+"sidebar.section.safety" = "安全与记录";
+"sidebar.item.overview" = "系统数据总览";
+"sidebar.item.all_items" = "全部细项清单";
+"sidebar.item.history" = "清理记录";
+"sidebar.snapshots_count" = "%lld 份";
+"sidebar.footer.title" = "废纸篓安全模式启用中";
+"sidebar.footer.subtitle" = "受保护路径自动锁定，清理均可还原";
+
+/* UI — Toolbar */
+"toolbar.scanning_fallback" = "扫描中…";
+"toolbar.stop" = "停止";
+"toolbar.rescan" = "重新扫描";
+"toolbar.rescan_help" = "重新扫描「系统数据 / 其他」(⌘R)";
+"toolbar.limited_access" = "权限受限";
+"toolbar.limited_access_help" = "打开系统设置以授予「完全磁盘访问权限」";
+"toolbar.inspector" = "检视器";
+"toolbar.inspector_help" = "显示或隐藏右侧详细说明面板 (⌘⇧I)";
+"toolbar.language_help" = "切换显示语言";
+"toolbar.cleaning_overlay" = "正在将选中项目安全移至废纸篓…";
+
+/* UI — Permission Banner */
+"banner.fda.title" = "尚未开启「完全磁盘访问权限」";
+"banner.fda.desc_with_count" = "扫描期间有 %lld 个受保护子目录（如邮件、信息附件、iPhone 备份或部分沙盒容器）因权限限制未能完整读取。授权后即可完整揭露所有「系统数据」。";
+"banner.fda.desc_generic" = "macOS 会保护邮件、信息附件、Safari 与 iPhone 本地备份等目录。在「隐私与安全性 → 完全磁盘访问权限」勾选 ClearLens 后即可完整透视。";
+"banner.fda.open_settings" = "打开系统设置";
+"banner.fda.rescan" = "重新扫描";
+"banner.fda.dismiss_help" = "暂时隐藏此提示";
+
+/* UI — Overview */
+"overview.kpi.total.title" = "已拆解「系统数据 / 其他」";
+"overview.kpi.total.sub" = "跨 7 大实体目录精准去重统计";
+"overview.kpi.safe.title" = "安全可清空间";
+"overview.kpi.safe.sub" = "缓存、日志与编译临时文件（可移至废纸篓）";
+"overview.kpi.safe.action" = "一键勾选安全项目";
+"overview.kpi.caution.title" = "谨慎确认空间";
+"overview.kpi.caution.sub" = "应用支持数据、容器、附件与备份";
+"overview.kpi.purgeable.title" = "APFS 可清除与快照";
+"overview.kpi.purgeable.sub_snapshots" = "含 %lld 份时间机器本地快照";
+"overview.kpi.purgeable.sub_auto" = "由 macOS 自动管理并按需释放";
+
+"overview.storage.available_of_total" = "可用 %@ / 总计 %@";
+"overview.storage.legend_used" = "实际使用：%@";
+"overview.storage.legend_purgeable" = "APFS 可清除空间：%@";
+"overview.storage.legend_free" = "纯剩余空间：%@";
+"overview.storage.breakdown_title" = "「系统数据 / 其他」拆解占比";
+"overview.storage.analyzed_total" = "已剖析 %@";
+
+"overview.chart.title" = "各类别空间排行";
+"overview.chart.hint" = "点击左侧分类或上方色块可深入查看细项与说明";
+"overview.chart.empty" = "当前未发现大于 1 MB 的系统数据项目。";
+"overview.chart.axis_gb" = "容量 (GB)";
+"overview.chart.axis_category" = "分类";
+
+"overview.top10.title" = "最大空间占用元凶 Top 10";
+"overview.top10.view_all" = "查看全部项目";
+"overview.top10.empty" = "暂无占用空间项目。";
+
+"overview.scanning.fallback" = "正在扫描磁盘…";
+"overview.scanning.discovered" = "目前已剖析 %@";
+"overview.scanning.stop" = "停止扫描";
+
+"overview.welcome.title" = "拆解 macOS「系统数据 / 其他」黑盒子";
+"overview.welcome.desc" = "ClearLens 会安全透视 ~/Library 缓存、开发者工具、沙盒容器、日志、设备备份与时间机器本地快照，并为每个项目提供白话说明与安全分级。";
+"overview.welcome.cta" = "立即开始扫描";
+
+/* UI — Category Detail & Rows */
+"category_detail.all.title" = "全部系统数据项目";
+"category_detail.all.subtitle" = "跨所有类别的完整「系统数据 / 其他」细项清单（已自动排除重叠路径）";
+"category_detail.count" = "共 %lld 个项目";
+"category_detail.why_prefix" = "为何归入「系统数据」：%@";
+"category_detail.search_placeholder" = "搜索名称、路径或说明…";
+"category_detail.filter.all" = "全部";
+"category_detail.filter.leftovers" = "仅看疑似残留";
+"category_detail.filter.leftovers_help" = "仅显示未在「应用程序」中检测到对应主程序的文件夹";
+"category_detail.sort.label" = "排序";
+"category_detail.sort.size" = "空间由大到小";
+"category_detail.sort.name" = "名称 A–Z";
+"category_detail.sort.modified" = "最近修改";
+"category_detail.select_safe" = "勾选安全项目";
+"category_detail.select_safe_help" = "自动勾选本分类中所有标示为「安全可清」的项目";
+"category_detail.snapshots.header" = "检测到的时间机器本地快照清单（%lld 份）";
+"category_detail.snapshots.note" = "以下快照由 macOS APFS 文件系统维护，属只读信息。建议连接备份硬盘或在终端运行 `tmutil thinlocalsnapshots /` 安全管理。";
+"category_detail.empty.title" = "此条件下没有符合的项目";
+"category_detail.empty.desc" = "可尝试切换安全分级筛选、清空搜索关键词，或点击「重新扫描」。";
+
+"row.remove_from_queue" = "从清理清单移除";
+"row.add_to_queue" = "加入清理清单（移至废纸篓）";
+"row.locked_help" = "此项目为「仅供查看」，受防呆保护不可直接清理";
+"row.leftover_badge" = "疑似残留";
+"row.leftover_help" = "未在「应用程序」文件夹中找到对应主程序";
+"row.denied_help" = "有 %lld 个子目录因权限限制未能读取，大小可能偏低";
+"row.file_count" = "· %@ 个文件";
+"row.inspect_subfolders_help" = "展开内部子文件夹占用分布";
+"row.reveal_finder_help" = "在访达中显示";
+"row.system_managed" = "系统管理";
+
+/* UI — Inspector */
+"inspector.leftover_badge" = "疑似已卸载应用残留";
+"inspector.stat.size" = "实际占用";
+"inspector.stat.dynamic" = "动态管理";
+"inspector.stat.snapshots" = "快照数";
+"inspector.stat.files" = "文件数";
+"inspector.stat.modified" = "最后修改";
+"inspector.cta.selected" = "已加入清理清单（点击取消）";
+"inspector.cta.select" = "加入清理清单（移至废纸篓）";
+"inspector.locked_notice" = "受保护项目：ClearLens 锁定为「仅供查看」，防止误删系统或重要数据。";
+"inspector.section.what" = "这是什么？";
+"inspector.section.why" = "为何 macOS 归类为「系统数据 / 其他」？";
+"inspector.section.impact" = "移至废纸篓后的影响";
+"inspector.section.guidance" = "建议处理方式";
+"inspector.section.denied" = "权限受限提示";
+"inspector.section.denied_body" = "此目录内有 %lld 个子路径受 macOS 隐私权限限制无法读取，实际大小可能高于当前显示值。";
+"inspector.section.location" = "实际位置";
+"inspector.btn.reveal" = "在访达中显示";
+"inspector.btn.subfolders" = "展开内部";
+"inspector.btn.copy_path_help" = "复制完整路径";
+"inspector.empty.title" = "点选左侧任一项目";
+"inspector.empty.desc" = "即可查看该文件夹的用途说明、安全等级与删除影响。";
+
+/* UI — Subfolder Sheet */
+"subfolder.title" = "透视内部空间：%@";
+"subfolder.subtitle" = "双击或点击子文件夹右侧箭头可继续向下钻取，找出真正占用空间的文件";
+"subfolder.open_current" = "在访达打开当前目录";
+"subfolder.close" = "关闭";
+"subfolder.loading" = "正在计算子项目实际磁盘占用…";
+"subfolder.empty" = "此目录为空或受权限限制无法读取";
+"subfolder.file_count" = "%@ 个文件";
+"subfolder.denied_help" = "含 %lld 个受权限保护子路径";
+"subfolder.enter_help" = "进入文件夹";
+
+/* UI — Bottom Selection Bar */
+"bar.selected_count" = "已勾选 %lld 个项目";
+"bar.estimated_free" = "预计释放 %@";
+"bar.safe_count" = "%lld 项安全可清";
+"bar.caution_count" = "%lld 项谨慎确认";
+"bar.trash_note" = "（将移至废纸篓，可随时还原）";
+"bar.clear" = "清除勾选";
+"bar.review_trash" = "预览并移至废纸篓…";
+
+/* UI — Confirmation Sheet */
+"confirm.title" = "确认移至废纸篓";
+"confirm.subtitle" = "已选取 %lld 个项目，预计释放 %@";
+"confirm.guarantee.title" = "安全保护：仅移至 macOS 废纸篓，不会永久删除";
+"confirm.guarantee.body" = "如清理后发现仍需某项文件，随时可在访达废纸篓中选择「放回原处」。清空废纸篓后，磁盘可用空间才会完全释放。";
+"confirm.caution.title" = "包含 %lld 个「谨慎确认」项目";
+"confirm.caution.body" = "这些项目可能包含应用登录信息、离线数据、信息附件或设备备份。建议先确认下方清单无误后再执行。";
+"confirm.section.caution" = "谨慎确认项目（%lld）";
+"confirm.section.safe" = "安全可清项目（%lld）";
+"confirm.cancel" = "取消";
+"confirm.action" = "移至废纸篓（%@）";
+
+/* UI — Clean Result Sheet */
+"result.title" = "已移至废纸篓";
+"result.subtitle" = "成功移动 %lld 个项目，共计 %@";
+"result.tip" = "文件目前已安全存放于 macOS 废纸篓中。确认各应用运行正常后，再清空废纸篓即可实际收回磁盘空间。";
+"result.open_trash" = "打开废纸篓查看";
+"result.done" = "完成";
+
+/* UI — History View */
+"history.title" = "本次会话清理记录";
+"history.subtitle" = "所有项目均采用「移至废纸篓」模式，未清空前均可在访达废纸篓放回原处。";
+"history.open_trash" = "打开废纸篓";
+"history.empty.title" = "尚未执行任何清理";
+"history.empty.desc" = "勾选需要整理的项目并点击底部「预览并移至废纸篓」后，每次记录会显示于此。";
+"history.section_summary" = "成功 %lld 项 · %@";

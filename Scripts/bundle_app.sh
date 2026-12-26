@@ -16,9 +16,15 @@ echo "🔨 Building ClearLens (release)..."
 cd "$PROJECT_DIR"
 swift build -c release
 
-BIN_PATH="$(swift build -c release --show-bin-path)/ClearLens"
+BIN_DIR="$(swift build -c release --show-bin-path)"
+BIN_PATH="$BIN_DIR/ClearLens"
+CORE_BUNDLE_PATH="$BIN_DIR/ClearLens_ClearLensCore.bundle"
 if [[ ! -f "$BIN_PATH" ]]; then
     echo "❌ Release binary not found at $BIN_PATH"
+    exit 1
+fi
+if [[ ! -d "$CORE_BUNDLE_PATH" ]]; then
+    echo "❌ ClearLensCore resource bundle not found at $CORE_BUNDLE_PATH"
     exit 1
 fi
 
@@ -29,13 +35,30 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR" "$ICONSET_DIR"
 cp "$BIN_PATH" "$MACOS_DIR/ClearLens"
 chmod +x "$MACOS_DIR/ClearLens"
 
+# Copy SwiftPM resource bundle (required for Bundle.module inside .app)
+cp -R "$CORE_BUNDLE_PATH" "$RESOURCES_DIR/"
+
+# Copy .lproj folders directly into Contents/Resources so macOS System Settings
+# (Language & Region → Applications) natively detects all 5 supported languages.
+for lproj in "$PROJECT_DIR"/Sources/ClearLensCore/Resources/*.lproj; do
+    cp -R "$lproj" "$RESOURCES_DIR/"
+done
+
 cat > "$CONTENTS_DIR/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
     <key>CFBundleDevelopmentRegion</key>
-    <string>zh_Hant</string>
+    <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>zh-Hant</string>
+        <string>ja</string>
+        <string>zh-Hans</string>
+        <string>ko</string>
+    </array>
     <key>CFBundleDisplayName</key>
     <string>ClearLens</string>
     <key>CFBundleExecutable</key>

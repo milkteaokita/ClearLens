@@ -2,8 +2,6 @@ import AppKit
 import ClearLensCore
 import SwiftUI
 
-/// Interactive folder drill-down browser so users can inspect what is actually inside
-/// large "System Data" folders (e.g., Application Support, Containers, Xcode, ~/.cache).
 struct SubfolderSheetView: View {
     @Bindable var viewModel: ScannerViewModel
 
@@ -13,14 +11,13 @@ struct SubfolderSheetView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Top bar
             HStack(spacing: 12) {
                 if let root = viewModel.subfolderRootItem {
                     ItemIconView(item: root, size: 32)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("透視內部空間：\(root.name)")
+                        Text(viewModel.f("subfolder.title", root.name))
                             .font(.headline)
-                        Text("點選子資料夾可繼續向下鑽取，找出真正吃掉空間的檔案")
+                        Text(viewModel.t("subfolder.subtitle"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -30,19 +27,18 @@ struct SubfolderSheetView: View {
                     Button {
                         viewModel.revealInFinder(currentURL)
                     } label: {
-                        Label("在 Finder 開啟目前目錄", systemImage: "folder")
+                        Label(viewModel.t("subfolder.open_current"), systemImage: "folder")
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
                 }
-                Button("關閉") {
+                Button(viewModel.t("subfolder.close")) {
                     viewModel.closeSubfolderInspector()
                 }
                 .keyboardShortcut(.cancelAction)
             }
             .padding(16)
 
-            // Breadcrumb bar
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 4) {
                     ForEach(Array(viewModel.subfolderBreadcrumbs.enumerated()), id: \.offset) { idx, url in
@@ -73,11 +69,10 @@ struct SubfolderSheetView: View {
 
             Divider()
 
-            // Content list
             if viewModel.isLoadingSubfolders {
                 VStack(spacing: 12) {
                     ProgressView()
-                    Text("正在計算子項目實際磁碟佔用…")
+                    Text(viewModel.t("subfolder.loading"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -87,7 +82,7 @@ struct SubfolderSheetView: View {
                     Image(systemName: "folder")
                         .font(.system(size: 32))
                         .foregroundStyle(.secondary)
-                    Text("此目錄為空或受權限限制無法讀取")
+                    Text(viewModel.t("subfolder.empty"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -108,11 +103,11 @@ struct SubfolderSheetView: View {
                                     Image(systemName: "lock.trianglebadge.exclamationmark.fill")
                                         .font(.caption2)
                                         .foregroundStyle(.orange)
-                                        .help("含 \(entry.accessDeniedCount) 個受權限保護子路徑")
+                                        .help(viewModel.f("subfolder.denied_help", Int64(entry.accessDeniedCount)))
                                 }
                             }
                             if entry.isDirectory {
-                                Text("\(entry.fileCount.formatted()) 個檔案")
+                                Text(viewModel.f("subfolder.file_count", entry.fileCount.formatted()))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -140,7 +135,7 @@ struct SubfolderSheetView: View {
                             Image(systemName: "arrow.up.forward.square")
                         }
                         .buttonStyle(.borderless)
-                        .help("在 Finder 顯示")
+                        .help(viewModel.t("row.reveal_finder_help"))
 
                         if entry.isDirectory {
                             Button {
@@ -150,7 +145,7 @@ struct SubfolderSheetView: View {
                                     .font(.caption.weight(.semibold))
                             }
                             .buttonStyle(.borderless)
-                            .help("進入資料夾")
+                            .help(viewModel.t("subfolder.enter_help"))
                         } else {
                             Spacer().frame(width: 16)
                         }

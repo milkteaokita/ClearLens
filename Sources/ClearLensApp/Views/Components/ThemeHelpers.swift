@@ -33,13 +33,14 @@ extension StorageCategory {
 
 struct SafetyBadge: View {
     let level: SafetyLevel
+    let language: AppLanguage
     var compact: Bool = false
 
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: level.sfSymbol)
                 .font(.system(size: compact ? 10 : 11, weight: .semibold))
-            Text(compact ? level.shortLabel : level.displayName)
+            Text(compact ? level.shortLabel(in: language) : level.displayName(in: language))
                 .font(.system(size: compact ? 11 : 12, weight: .medium))
         }
         .foregroundStyle(level.color)
@@ -79,6 +80,7 @@ struct ItemIconView: View {
 
 struct PermissionBannerView: View {
     let deniedCount: Int
+    let language: AppLanguage
     let onOpenSettings: () -> Void
     let onRescan: () -> Void
     let onDismiss: () -> Void
@@ -92,7 +94,7 @@ struct PermissionBannerView: View {
                 .background(Color.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("尚未開啟「完整磁碟取用權限」")
+                Text(L10n.t("banner.fda.title", lang: language))
                     .font(.headline)
                 Text(deniedMessage)
                     .font(.subheadline)
@@ -103,13 +105,13 @@ struct PermissionBannerView: View {
             Spacer(minLength: 12)
 
             HStack(spacing: 8) {
-                Button("開啟系統設定") {
+                Button(L10n.t("banner.fda.open_settings", lang: language)) {
                     onOpenSettings()
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(.orange)
 
-                Button("重新掃描") {
+                Button(L10n.t("banner.fda.rescan", lang: language)) {
                     onRescan()
                 }
                 .buttonStyle(.bordered)
@@ -122,7 +124,7 @@ struct PermissionBannerView: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
-                .help("暫時隱藏此提示")
+                .help(L10n.t("banner.fda.dismiss_help", lang: language))
             }
         }
         .padding(14)
@@ -138,8 +140,8 @@ struct PermissionBannerView: View {
 
     private var deniedMessage: String {
         if deniedCount > 0 {
-            return "掃描期間有 \(deniedCount) 個受保護子目錄（如郵件、訊息附件、iPhone 備份或部分沙盒容器）因權限限制未能完整讀取。授權後即可完整揭露所有「系統資料」。"
+            return L10n.f("banner.fda.desc_with_count", lang: language, Int64(deniedCount))
         }
-        return "macOS 會保護郵件、訊息附件、Safari 與 iPhone 本機備份等目錄。在「隱私權與安全性 → 完整磁碟取用權限」勾選 ClearLens 後即可完整透視。"
+        return L10n.t("banner.fda.desc_generic", lang: language)
     }
 }

@@ -62,14 +62,18 @@ public struct ScannedItem: Identifiable, Hashable, Sendable {
         self.manualGuidance = manualGuidance
     }
 
-    public var displayPath: String {
-        guard let url else { return "系統動態管理（無單一檔案路徑）" }
+    public func displayPath(in language: AppLanguage = .system) -> String {
+        guard let url else { return L10n.t("item.no_single_path", lang: language) }
         let home = FileManager.default.homeDirectoryForCurrentUser.path
         let path = url.path
         if path.hasPrefix(home) {
             return "~" + path.dropFirst(home.count)
         }
         return path
+    }
+
+    public var displayPath: String {
+        displayPath(in: .system)
     }
 
     public var isSelectableForTrash: Bool {

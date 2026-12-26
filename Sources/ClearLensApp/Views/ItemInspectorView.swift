@@ -1,17 +1,16 @@
 import ClearLensCore
 import SwiftUI
 
-/// Right-hand native macOS inspector pane that explains *what* an item is,
-/// *why* macOS hides it under "系統資料 / 其他", and *what happens* if moved to Trash.
 struct ItemInspectorView: View {
     @Bindable var viewModel: ScannerViewModel
+
+    private var lang: AppLanguage { viewModel.effectiveLanguage }
 
     var body: some View {
         Group {
             if let item = viewModel.inspectedItem {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        // Top Identity Header
                         HStack(alignment: .top, spacing: 12) {
                             ItemIconView(item: item, size: 44)
                             VStack(alignment: .leading, spacing: 4) {
@@ -19,9 +18,9 @@ struct ItemInspectorView: View {
                                     .font(.headline)
                                     .fixedSize(horizontal: false, vertical: true)
                                 HStack(spacing: 6) {
-                                    SafetyBadge(level: item.safetyLevel)
+                                    SafetyBadge(level: item.safetyLevel, language: lang)
                                     if item.isAppInstalled == false {
-                                        Text("疑似已移除 App 殘留")
+                                        Text(viewModel.t("inspector.leftover_badge"))
                                             .font(.caption2.weight(.medium))
                                             .foregroundStyle(.purple)
                                             .padding(.horizontal, 6)
@@ -32,34 +31,32 @@ struct ItemInspectorView: View {
                             }
                         }
 
-                        // Key Numbers Box
                         HStack(spacing: 0) {
                             statCell(
-                                label: "實際佔用",
-                                value: item.sizeBytes > 0 ? ByteFormatter.string(from: item.sizeBytes) : "動態管理"
+                                label: viewModel.t("inspector.stat.size"),
+                                value: item.sizeBytes > 0 ? ByteFormatter.string(from: item.sizeBytes) : viewModel.t("inspector.stat.dynamic")
                             )
                             Divider().frame(height: 30)
                             statCell(
-                                label: item.isVirtual ? "快照數" : "檔案數",
+                                label: item.isVirtual ? viewModel.t("inspector.stat.snapshots") : viewModel.t("inspector.stat.files"),
                                 value: item.fileCount > 0 ? item.fileCount.formatted() : "—"
                             )
                             Divider().frame(height: 30)
                             statCell(
-                                label: "最後修改",
+                                label: viewModel.t("inspector.stat.modified"),
                                 value: item.lastModified.map(Self.shortDateString) ?? "—"
                             )
                         }
                         .padding(.vertical, 8)
                         .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
-                        // Action CTA
                         if item.isSelectableForTrash {
                             let selected = viewModel.isSelected(item)
                             Button {
                                 viewModel.toggleSelection(for: item)
                             } label: {
                                 Label(
-                                    selected ? "已加入清理清單（點擊取消）" : "加入清理清單（移至垃圾桶）",
+                                    viewModel.t(selected ? "inspector.cta.selected" : "inspector.cta.select"),
                                     systemImage: selected ? "checkmark.circle.fill" : "trash"
                                 )
                                 .frame(maxWidth: .infinity)
@@ -71,7 +68,7 @@ struct ItemInspectorView: View {
                             HStack(alignment: .top, spacing: 8) {
                                 Image(systemName: "lock.shield.fill")
                                     .foregroundStyle(.indigo)
-                                Text("受保護項目：ClearLens 鎖定為「僅供檢視」，防止誤刪系統或重要資料。")
+                                Text(viewModel.t("inspector.locked_notice"))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -85,21 +82,21 @@ struct ItemInspectorView: View {
                         infoSection(
                             icon: "questionmark.circle.fill",
                             tint: .accentColor,
-                            title: "這是什麼？",
+                            title: viewModel.t("inspector.section.what"),
                             bodyText: item.explanation
                         )
 
                         infoSection(
                             icon: "macwindow.badge.plus",
                             tint: item.category.color,
-                            title: "為何 macOS 歸類為「系統資料 / 其他」？",
+                            title: viewModel.t("inspector.section.why"),
                             bodyText: item.whySystemData
                         )
 
                         infoSection(
                             icon: item.safetyLevel.sfSymbol,
                             tint: item.safetyLevel.color,
-                            title: "移至垃圾桶後的影響",
+                            title: viewModel.t("inspector.section.impact"),
                             bodyText: item.removalImpact
                         )
 
@@ -107,7 +104,7 @@ struct ItemInspectorView: View {
                             infoSection(
                                 icon: "lightbulb.fill",
                                 tint: .yellow,
-                                title: "建議處理方式",
+                                title: viewModel.t("inspector.section.guidance"),
                                 bodyText: guidance
                             )
                         }
@@ -116,20 +113,19 @@ struct ItemInspectorView: View {
                             infoSection(
                                 icon: "lock.trianglebadge.exclamationmark.fill",
                                 tint: .orange,
-                                title: "權限受限提示",
-                                bodyText: "此目錄內有 \(item.accessDeniedCount) 個子路徑受 macOS 隱私權限限制無法讀取，實際大小可能高於目前顯示值。"
+                                title: viewModel.t("inspector.section.denied"),
+                                bodyText: viewModel.f("inspector.section.denied_body", Int64(item.accessDeniedCount))
                             )
                         }
 
                         Divider()
 
-                        // File path & utilities
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("實際位置")
+                            Text(viewModel.t("inspector.section.location"))
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
 
-                            Text(item.displayPath)
+                            Text(item.displayPath(in: lang))
                                 .font(.caption.monospaced())
                                 .textSelection(.enabled)
                                 .padding(8)
@@ -141,7 +137,7 @@ struct ItemInspectorView: View {
                                     Button {
                                         viewModel.revealInFinder(url)
                                     } label: {
-                                        Label("在 Finder 顯示", systemImage: "folder")
+                                        Label(viewModel.t("inspector.btn.reveal"), systemImage: "folder")
                                     }
                                     .buttonStyle(.bordered)
                                     .controlSize(.small)
@@ -149,7 +145,7 @@ struct ItemInspectorView: View {
                                     Button {
                                         viewModel.openSubfolderInspector(for: item)
                                     } label: {
-                                        Label("展開內部", systemImage: "list.bullet.indent")
+                                        Label(viewModel.t("inspector.btn.subfolders"), systemImage: "list.bullet.indent")
                                     }
                                     .buttonStyle(.bordered)
                                     .controlSize(.small)
@@ -161,7 +157,7 @@ struct ItemInspectorView: View {
                                     }
                                     .buttonStyle(.bordered)
                                     .controlSize(.small)
-                                    .help("複製完整路徑")
+                                    .help(viewModel.t("inspector.btn.copy_path_help"))
                                 }
                             }
                         }
@@ -173,9 +169,9 @@ struct ItemInspectorView: View {
                     Image(systemName: "sidebar.right")
                         .font(.system(size: 32))
                         .foregroundStyle(.secondary)
-                    Text("點選左側任一項目")
+                    Text(viewModel.t("inspector.empty.title"))
                         .font(.headline)
-                    Text("即可查看該資料夾的用途說明、安全等級與刪除影響。")
+                    Text(viewModel.t("inspector.empty.desc"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)

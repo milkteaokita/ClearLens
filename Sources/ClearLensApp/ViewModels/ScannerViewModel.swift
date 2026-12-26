@@ -17,11 +17,11 @@ public enum ItemSortOrder: String, CaseIterable, Identifiable {
 
     public var id: String { rawValue }
 
-    public var title: String {
+    public func title(in language: AppLanguage) -> String {
         switch self {
-        case .sizeDescending: return "空間由大到小"
-        case .nameAscending: return "名稱 A–Z"
-        case .lastModifiedDescending: return "最近修改"
+        case .sizeDescending: return L10n.t("category_detail.sort.size", lang: language)
+        case .nameAscending: return L10n.t("category_detail.sort.name", lang: language)
+        case .lastModifiedDescending: return L10n.t("category_detail.sort.modified", lang: language)
         }
     }
 }
@@ -29,6 +29,23 @@ public enum ItemSortOrder: String, CaseIterable, Identifiable {
 @MainActor
 @Observable
 public final class ScannerViewModel {
+    // MARK: - Language Preference
+    public var selectedLanguage: AppLanguage {
+        didSet {
+            guard selectedLanguage != oldValue else { return }
+            L10n.savePreference(selectedLanguage)
+            relocalizeCurrentResult()
+        }
+    }
+
+    public var effectiveLanguage: AppLanguage {
+        selectedLanguage.resolved()
+    }
+
+    public var systemResolvedLanguage: AppLanguage {
+        AppLanguage.resolveSystemLanguage()
+    }
+
     // MARK: - Navigation & Selection
     public var destination: SidebarDestination = .overview
     public var inspectedItemID: String?
@@ -68,8 +85,37 @@ public final class ScannerViewModel {
         scanner: SystemDataScanner = SystemDataScanner(),
         cleaner: TrashCleaner = TrashCleaner()
     ) {
+        self.selectedLanguage = L10n.savedPreference()
         self.scanner = scanner
         self.cleaner = cleaner
+    }
+
+    // MARK: - Localization Helpers
+
+    public func t(_ key: String) -> String {
+        L10n.t(key, lang: effectiveLanguage)
+    }
+
+    public func f(_ key: String, _ args: CVarArg...) -> String {
+        let template = L10n.t(key, lang: effectiveLanguage)
+        return String(format: template, locale: effectiveLanguage.locale, arguments: args)
+    }
+
+    public func labelForLanguageOption(_ option: AppLanguage) -> String {
+        if option == .system {
+            return f("lang.system_auto_detail", systemResolvedLanguage.nativeDisplayName)
+        }
+        return option.nativeDisplayName
+    }
+
+    private func relocalizeCurrentResult() {
+        guard let current = scanResult else { return }
+        let updated = scanner.relocalize(result: current, to: effectiveLanguage)
+        self.scanResult = updated
+        if let root = subfolderRootItem,
+           let refreshed = updated.items.first(where: { $0.id == root.id }) {
+            self.subfolderRootItem = refreshed
+        }
     }
 
     // MARK: - Computed Properties
@@ -77,13 +123,13 @@ public final class ScannerViewModel {
     public var currentNavigationTitle: String {
         switch destination {
         case .overview:
-            return "系統資料總覽"
+            return t("nav.overview")
         case .allItems:
-            return "全部「系統資料 / 其他」項目"
+            return t("nav.all_items")
         case .category(let category):
-            return category.title
+            return category.title(in: effectiveLanguage)
         case .history:
-            return "清理紀錄"
+            return t("nav.history")
         }
     }
 
@@ -146,7 +192,7 @@ public final class ScannerViewModel {
             list = list.filter { item in
                 item.name.localizedCaseInsensitiveContains(trimmed)
                     || (item.subtitle?.localizedCaseInsensitiveContains(trimmed) ?? false)
-                    || item.displayPath.localizedCaseInsensitiveContains(trimmed)
+                    || item.displayPath(in: effectiveLanguage).localizedCaseInsensitiveContains(trimmed)
                     || item.explanation.localizedCaseInsensitiveContains(trimmed)
             }
         }
@@ -168,28 +214,31 @@ public final class ScannerViewModel {
     public func startScan() {
         scanTask?.cancel()
         isScanning = true
+        let lang = effectiveLanguage
         progress = ScanProgress(
             completedSteps: 0,
             totalSteps: 8,
-            currentStage: "正在分析「系統資料 / 其他」…",
+            currentStage: L10n.t("scan.stage.analyzing", lang: lang),
             discoveredBytes: 0
         )
 
         let scannerRef = self.scanner
         scanTask = Task {
-            let result = await scannerRef.scan { [weak self] update in
+            let result = await scannerRef.scan(language: lang) { [weak self] update in
                 Task { @MainActor in
                     self?.progress = update
                 }
             }
             guard !Task.isCancelled else { return }
-            self.scanResult = result
+            let finalResult = (self.effectiveLanguage == lang)
+                ? result
+                : scannerRef.relocalize(result: result, to: self.effectiveLanguage)
+            self.scanResult = finalResult
             self.isScanning = false
-            // Keep only still-existing selected IDs
-            let validIDs = Set(result.items.filter(\.isSelectableForTrash).map(\.id))
+            let validIDs = Set(finalResult.items.filter(\.isSelectableForTrash).map(\.id))
             self.selectedItemIDs.formIntersection(validIDs)
-            if self.inspectedItemID == nil || !result.items.contains(where: { $0.id == self.inspectedItemID }) {
-                self.inspectedItemID = result.items.first(where: { !$0.isVirtual })?.id
+            if self.inspectedItemID == nil || !finalResult.items.contains(where: { $0.id == self.inspectedItemID }) {
+                self.inspectedItemID = finalResult.items.first(where: { !$0.isVirtual })?.id
             }
         }
     }
@@ -240,8 +289,9 @@ public final class ScannerViewModel {
         isCleaning = true
 
         let cleanerRef = self.cleaner
+        let lang = effectiveLanguage
         Task {
-            let report = await cleanerRef.moveToTrash(items: targets)
+            let report = await cleanerRef.moveToTrash(items: targets, language: lang)
             self.isCleaning = false
             self.latestCleanReport = report
             self.cleanHistory.insert(report, at: 0)
@@ -278,7 +328,7 @@ public final class ScannerViewModel {
         let updatedOverview = DiskOverview(
             volumeName: prev.volumeName,
             totalCapacityBytes: prev.totalCapacityBytes,
-            availableBytes: prev.availableBytes, // Files are in Trash until user empties Trash
+            availableBytes: prev.availableBytes,
             importantAvailableBytes: prev.importantAvailableBytes,
             purgeableBytes: prev.purgeableBytes,
             physicalUsedBytes: prev.physicalUsedBytes,
@@ -359,6 +409,19 @@ public final class ScannerViewModel {
     public func openFullDiskAccessSettings() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
             NSWorkspace.shared.open(url)
+        }
+    }
+
+    public func openSystemLanguageSettings() {
+        // Opens macOS System Settings → General → Language & Region (supports per-app language override)
+        let urls = [
+            "x-apple.systempreferences:com.apple.Localization-Settings.extension",
+            "x-apple.systempreferences:com.apple.preference.language"
+        ]
+        for raw in urls {
+            if let url = URL(string: raw), NSWorkspace.shared.open(url) {
+                return
+            }
         }
     }
 

@@ -5,6 +5,8 @@ import SwiftUI
 struct OverviewView: View {
     @Bindable var viewModel: ScannerViewModel
 
+    private var lang: AppLanguage { viewModel.effectiveLanguage }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
@@ -14,63 +16,59 @@ struct OverviewView: View {
                     if !overview.hasFullDiskAccess && !viewModel.dismissPermissionBanner {
                         PermissionBannerView(
                             deniedCount: overview.accessDeniedTotalCount,
+                            language: lang,
                             onOpenSettings: { viewModel.openFullDiskAccessSettings() },
                             onRescan: { viewModel.startScan() },
                             onDismiss: { viewModel.dismissPermissionBanner = true }
                         )
                     }
 
-                    // 4 Executive KPI Cards
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 205), spacing: 12)], spacing: 12) {
                         metricCard(
-                            title: "已拆解「系統資料 / 其他」",
+                            title: viewModel.t("overview.kpi.total.title"),
                             value: ByteFormatter.string(from: overview.scannedSystemDataBytes),
-                            subtitle: "跨 7 大實體目錄精準去重統計",
+                            subtitle: viewModel.t("overview.kpi.total.sub"),
                             icon: "magnifyingglass.circle.fill",
                             tint: .accentColor
                         )
                         metricCard(
-                            title: "安全可清空間",
+                            title: viewModel.t("overview.kpi.safe.title"),
                             value: ByteFormatter.string(from: overview.safeCleanableBytes),
-                            subtitle: "快取、日誌與編譯暫存（可移至垃圾桶）",
+                            subtitle: viewModel.t("overview.kpi.safe.sub"),
                             icon: SafetyLevel.safe.sfSymbol,
                             tint: SafetyLevel.safe.color,
-                            actionTitle: overview.safeCleanableBytes > 0 ? "一鍵勾選安全項目" : nil,
-                            action: {
-                                viewModel.selectAllSafe()
-                            }
+                            actionTitle: overview.safeCleanableBytes > 0 ? viewModel.t("overview.kpi.safe.action") : nil,
+                            action: { viewModel.selectAllSafe() }
                         )
                         metricCard(
-                            title: "謹慎確認空間",
+                            title: viewModel.t("overview.kpi.caution.title"),
                             value: ByteFormatter.string(from: overview.cautionCleanableBytes),
-                            subtitle: "App 支援資料、容器、附件與備份",
+                            subtitle: viewModel.t("overview.kpi.caution.sub"),
                             icon: SafetyLevel.caution.sfSymbol,
                             tint: SafetyLevel.caution.color
                         )
                         metricCard(
-                            title: "APFS 可清除與快照",
+                            title: viewModel.t("overview.kpi.purgeable.title"),
                             value: ByteFormatter.string(from: overview.purgeableBytes),
                             subtitle: overview.localSnapshotCount > 0
-                                ? "含 \(overview.localSnapshotCount) 份 Time Machine 本機快照"
-                                : "由 macOS 自動管理與按需釋放",
+                                ? viewModel.f("overview.kpi.purgeable.sub_snapshots", Int64(overview.localSnapshotCount))
+                                : viewModel.t("overview.kpi.purgeable.sub_auto"),
                             icon: StorageCategory.snapshotsAndPurgeable.sfSymbol,
                             tint: StorageCategory.snapshotsAndPurgeable.color
                         )
                     }
 
-                    // Dual macOS Storage-style Segmented Bars
                     StorageBarView(
                         overview: overview,
                         categoryTotals: result.categoryTotals,
+                        language: lang,
                         onSelectCategory: { category in
                             viewModel.destination = .category(category)
                         }
                     )
 
-                    // Category Horizontal Bar Chart (Swift Charts)
                     categoryChartCard(result: result)
 
-                    // Top 10 Space Hogs Across All Categories
                     topOffendersCard(items: viewModel.topOffenders)
                 } else if viewModel.isScanning {
                     scanningHero
@@ -140,24 +138,24 @@ struct OverviewView: View {
 
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("各類別空間排行")
+                Text(viewModel.t("overview.chart.title"))
                     .font(.headline)
                 Spacer()
-                Text("點擊類別可深入檢視細項與說明")
+                Text(viewModel.t("overview.chart.hint"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
             if rows.isEmpty {
-                Text("目前未發現大於 1 MB 的系統資料項目。")
+                Text(viewModel.t("overview.chart.empty"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .padding(.vertical, 12)
             } else {
                 Chart(rows, id: \.category) { row in
                     BarMark(
-                        x: .value("容量 (GB)", row.gb),
-                        y: .value("分類", row.category.title)
+                        x: .value(viewModel.t("overview.chart.axis_gb"), row.gb),
+                        y: .value(viewModel.t("overview.chart.axis_category"), row.category.title(in: lang))
                     )
                     .foregroundStyle(row.category.color.gradient)
                     .cornerRadius(5)
@@ -167,7 +165,7 @@ struct OverviewView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                .chartXAxisLabel("容量 (GB)")
+                .chartXAxisLabel(viewModel.t("overview.chart.axis_gb"))
                 .chartYAxis {
                     AxisMarks(position: .leading)
                 }
@@ -185,17 +183,17 @@ struct OverviewView: View {
     private func topOffendersCard(items: [ScannedItem]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("最大空間佔用元兇 Top 10")
+                Text(viewModel.t("overview.top10.title"))
                     .font(.headline)
                 Spacer()
-                Button("查看全部項目") {
+                Button(viewModel.t("overview.top10.view_all")) {
                     viewModel.destination = .allItems
                 }
                 .buttonStyle(.link)
             }
 
             if items.isEmpty {
-                Text("尚無佔用空間項目。")
+                Text(viewModel.t("overview.top10.empty"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .padding(.vertical, 8)
@@ -206,6 +204,7 @@ struct OverviewView: View {
                         ScannedItemRowView(
                             item: item,
                             maxBytes: maxBytes,
+                            language: lang,
                             isSelectedForTrash: viewModel.isSelected(item),
                             isInspected: viewModel.inspectedItemID == item.id,
                             showCategoryTag: true,
@@ -237,16 +236,16 @@ struct OverviewView: View {
                 .progressViewStyle(.linear)
                 .frame(maxWidth: 360)
 
-            Text(viewModel.progress?.currentStage ?? "正在掃描磁碟…")
+            Text(viewModel.progress?.currentStage ?? viewModel.t("overview.scanning.fallback"))
                 .font(.headline)
 
             if let discovered = viewModel.progress?.discoveredBytes, discovered > 0 {
-                Text("目前已剖析 \(ByteFormatter.string(from: discovered))")
+                Text(viewModel.f("overview.scanning.discovered", ByteFormatter.string(from: discovered)))
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
 
-            Button("停止掃描") {
+            Button(viewModel.t("overview.scanning.stop")) {
                 viewModel.cancelScan()
             }
             .buttonStyle(.bordered)
@@ -260,9 +259,9 @@ struct OverviewView: View {
             Image(systemName: "sparkle.magnifyingglass")
                 .font(.system(size: 52))
                 .foregroundStyle(Color.accentColor)
-            Text("拆解 macOS「系統資料 / 其他」黑盒子")
+            Text(viewModel.t("overview.welcome.title"))
                 .font(.title2.bold())
-            Text("ClearLens 會安全透視 ~/Library 快取、開發者工具、沙盒容器、日誌、裝置備份與 Time Machine 本機快照，並為每個項目提供白話說明與安全分級。")
+            Text(viewModel.t("overview.welcome.desc"))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -270,7 +269,7 @@ struct OverviewView: View {
             Button {
                 viewModel.startScan()
             } label: {
-                Label("立即開始掃描", systemImage: "play.fill")
+                Label(viewModel.t("overview.welcome.cta"), systemImage: "play.fill")
                     .padding(.horizontal, 12)
                     .padding(.vertical, 4)
             }

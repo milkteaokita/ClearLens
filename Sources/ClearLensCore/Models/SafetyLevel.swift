@@ -11,38 +11,33 @@ public enum SafetyLevel: String, CaseIterable, Identifiable, Sendable, Hashable,
 
     public var id: String { rawValue }
 
-    public var displayName: String {
+    public func displayName(in language: AppLanguage = .system) -> String {
         switch self {
-        case .safe:
-            return "安全可清"
-        case .caution:
-            return "謹慎確認"
-        case .inspectOnly:
-            return "僅供檢視"
+        case .safe: return L10n.t("safety.safe.name", lang: language)
+        case .caution: return L10n.t("safety.caution.name", lang: language)
+        case .inspectOnly: return L10n.t("safety.inspect.name", lang: language)
         }
     }
 
-    public var shortLabel: String {
+    public func shortLabel(in language: AppLanguage = .system) -> String {
         switch self {
-        case .safe:
-            return "安全"
-        case .caution:
-            return "謹慎"
-        case .inspectOnly:
-            return "受保護"
+        case .safe: return L10n.t("safety.safe.short", lang: language)
+        case .caution: return L10n.t("safety.caution.short", lang: language)
+        case .inspectOnly: return L10n.t("safety.inspect.short", lang: language)
         }
     }
 
-    public var guidance: String {
+    public func guidance(in language: AppLanguage = .system) -> String {
         switch self {
-        case .safe:
-            return "屬於快取、日誌或可重建的暫存資料，移至垃圾桶後通常不會影響個人檔案，App 下次開啟時會自動重新建立。"
-        case .caution:
-            return "可能包含 App 登入狀態、離線檔案、模型快取、訊息附件或裝置備份。建議先點擊「在 Finder 顯示」或展開子資料夾確認後再決定。"
-        case .inspectOnly:
-            return "屬於 macOS 系統管理區域、核心資料或需要透過系統內建工具處理的項目。ClearLens 僅提供空間透視與說明，禁止直接清理以確保系統安全。"
+        case .safe: return L10n.t("safety.safe.guidance", lang: language)
+        case .caution: return L10n.t("safety.caution.guidance", lang: language)
+        case .inspectOnly: return L10n.t("safety.inspect.guidance", lang: language)
         }
     }
+
+    public var displayName: String { displayName(in: .system) }
+    public var shortLabel: String { shortLabel(in: .system) }
+    public var guidance: String { guidance(in: .system) }
 
     public var canMoveToTrash: Bool {
         switch self {

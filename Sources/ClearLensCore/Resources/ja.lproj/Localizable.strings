@@ -1,0 +1,501 @@
+/* ClearLens Localization — Japanese (ja) */
+
+/* App & Window */
+"app.window_title" = "ClearLens — macOS「システムデータ / その他」解析＆安全クリーナー";
+"app.menu.scan_clean" = "スキャンとクリーン";
+"app.menu.rescan" = "ディスクを再スキャン";
+"app.menu.select_all_safe" = "「安全」項目をすべて選択";
+"app.menu.clear_selection" = "選択を解除";
+"app.menu.toggle_inspector" = "詳細インスペクタを切り替え";
+"app.menu.open_trash" = "Finder でゴミ箱を開く";
+"app.menu.open_fda" = "「フルディスクアクセス」設定を開く";
+"app.menu.language" = "言語 / Language";
+"app.menu.system_language_settings" = "macOS の「言語と地域」設定を開く…";
+
+/* Language & Settings */
+"lang.system_auto" = "システム設定に従う（自動）";
+"lang.system_auto_detail" = "システムに従う（%@）";
+"settings.title" = "ClearLens 設定";
+"settings.section.language" = "表示言語";
+"settings.language.picker_label" = "アプリの表示言語";
+"settings.language.in_app_help" = "再起動なしでアプリ内の表示と解説の言語を即座に切り替えられます。「システム設定に従う」を選ぶと、macOS の言語やアプリ別言語設定に自動で追従します。";
+"settings.language.macos_title" = "macOS システム設定との連携";
+"settings.language.macos_desc" = "macOS の「システム設定 → 一般 → 言語と地域 → アプリケーション」から ClearLens 専用の言語を指定することもできます。";
+"settings.language.open_macos_button" = "macOS の言語と地域設定を開く";
+"settings.language.current_effective" = "現在適用中の言語：%@";
+
+/* Safety Levels */
+"safety.safe.name" = "安全に削除可";
+"safety.safe.short" = "安全";
+"safety.safe.guidance" = "キャッシュやログ、再生成可能な一時ファイルです。ゴミ箱に移動しても個人データへの影響はなく、アプリ起動時に自動で再作成されます。";
+"safety.caution.name" = "要確認";
+"safety.caution.short" = "注意";
+"safety.caution.guidance" = "ログイン状態、オフラインデータ、AIモデル、メッセージ添付ファイル、端末バックアップ等が含まれる場合があります。事前に中身や Finder で確認してください。";
+"safety.inspect.name" = "閲覧のみ";
+"safety.inspect.short" = "保護";
+"safety.inspect.guidance" = "macOS のシステム管理領域や重要なデータベースです。安全のため ClearLens は削除対象からロックし、容量の内訳確認のみ提供します。";
+
+/* SafetyGuard */
+"guard.local_only" = "ローカルファイルパスのみ操作できます。";
+"guard.virtual_item" = "システムが動的に管理する仮想領域のため、ゴミ箱へ移動できません。";
+"guard.inspect_only" = "この項目は「%@」に分類されており、システム保護のため閲覧のみ許可されています。";
+"guard.no_path" = "対応する実ファイルパスがありません。";
+"guard.root_dir" = "ルートディレクトリの削除は禁止されています。";
+"guard.protected_parent" = "保護対象のシステムまたは親ディレクトリ：%@";
+"guard.protected_prefix" = "保護領域（%@）内のため自動クリーンはブロックされます。";
+"guard.protected_ext" = "保護対象のパッケージ・ライブラリ形式（.%@）のため専用アプリまたはシステムで管理してください。";
+"guard.protected_file" = "保護対象の重要システム・データベースファイル（%@）。";
+
+/* Categories */
+"category.appCaches.title" = "アプリキャッシュ";
+"category.appCaches.subtitle" = "~/Library/Caches 内のブラウザ・アプリ一時キャッシュ";
+"category.appCaches.why" = "macOS のストレージ設定では ~/Library/Caches は「アプリ」に含まれず、すべて「システムデータ / その他」に合算され数十 GB に膨らむことがあります。";
+
+"category.developerCaches.title" = "開発者・ツールキャッシュ";
+"category.developerCaches.subtitle" = "Xcode、シミュレータ、Homebrew、Docker、パッケージキャッシュ";
+"category.developerCaches.why" = "Xcode の DerivedData、iOS シミュレータ、各種パッケージマネージャや Docker 仮想ディスクは一般書類に分類されず、すべて「システムデータ」に計上されます。";
+
+"category.applicationSupport.title" = "アプリケーションデータ";
+"category.applicationSupport.subtitle" = "~/Library/Application Support のアプリ支援データと残留フォルダ";
+"category.applicationSupport.why" = "Application Support に保存されたオフラインデータ、プラグイン、削除済みアプリの残骸はすべて「システムデータ」として集計されます。";
+
+"category.appContainers.title" = "アプリサンドボックスコンテナ";
+"category.appContainers.subtitle" = "~/Library/Containers と Group Containers のサンドボックスデータ";
+"category.appContainers.why" = "App Store 等のサンドボックスアプリは Containers（macOS Sequoia では UUID 名のフォルダも多い）にデータを保存するため、標準設定では内訳が見えません。";
+
+"category.logsAndDiagnostics.title" = "ログと診断レポート";
+"category.logsAndDiagnostics.subtitle" = "アプリの実行ログ、クラッシュ記録、診断レポート";
+"category.logsAndDiagnostics.why" = "アプリやバックグラウンド処理が出力するログやクラッシュレポートは Library/Logs に蓄積され、「システムデータ」に計上されます。";
+
+"category.messagesMailBackups.title" = "メール・メッセージ・バックアップ";
+"category.messagesMailBackups.subtitle" = "iOS バックアップ、メッセージ添付、メールデータ、ウィンドウ状態";
+"category.messagesMailBackups.why" = "iPhone/iPad のローカルバックアップやメッセージのメディア添付、メールのオフラインデータは「システムデータ」を大きく圧迫する要因になります。";
+
+"category.systemAndShared.title" = "システム共有・一時領域";
+"category.systemAndShared.subtitle" = "/Library 共有キャッシュ、アップデート一時ファイル、システム一時領域";
+"category.systemAndShared.why" = "/Library 配下の共有キャッシュや OS アップデート待機ファイル、/private/var/folders は全ユーザー共有領域として「システムデータ」に表示されます。";
+
+"category.snapshotsAndPurgeable.title" = "ローカルスナップショットとパージ可能領域";
+"category.snapshotsAndPurgeable.subtitle" = "Time Machine ローカルスナップショットと APFS パージ可能領域";
+"category.snapshotsAndPurgeable.why" = "外付けドライブ未接続時に作成される Time Machine のローカル APFS スナップショットとパージ可能領域は、「システムデータ」急増の主な原因です。";
+
+/* ScannedItem / Scanner */
+"item.no_single_path" = "macOS が動的に管理（単一ファイルパスなし）";
+"scan.stage.prepare" = "「システムデータ / その他」のスキャンを準備中…";
+"scan.stage.appCaches" = "アプリキャッシュ (~/Library/Caches)";
+"scan.stage.developerCaches" = "開発者・ツールキャッシュ";
+"scan.stage.applicationSupport" = "アプリケーションデータ";
+"scan.stage.appContainers" = "サンドボックスコンテナ";
+"scan.stage.logsAndDiagnostics" = "ログと診断レポート";
+"scan.stage.messagesMailBackups" = "メール・メッセージ・バックアップ";
+"scan.stage.systemAndShared" = "システム共有領域 (/Library・一時領域)";
+"scan.stage.completed_prefix" = "完了：%@";
+"scan.stage.snapshots" = "APFS ボリューム状態とローカルスナップショットを読み込み中…";
+"scan.stage.done" = "スキャン完了";
+"scan.stage.analyzing" = "「システムデータ / その他」を解析中…";
+
+/* Virtual Items */
+"virtual.purgeable.name" = "APFS パージ可能領域 (Purgeable Space)";
+"virtual.purgeable.subtitle" = "macOS が動的管理し、容量不足時に自動解放";
+"virtual.purgeable.explanation" = "iCloud 同期済みのローカルコピー、古いキャッシュ、一部のスナップショットなど「必要時に自動で解放できる領域」です。Finder では空き容量に含まれますが、ストレージ設定ではシステムデータに表示されることがあります。";
+"virtual.purgeable.why" = "macOS は高速化のため空き容量に余裕があるうちはすぐには消去せず、必要になったタイミングで自動回収します。";
+"virtual.purgeable.impact" = "閲覧のみ：手動で強制削除する必要はなく、空き容量が必要になると macOS が自動回収します。";
+"virtual.purgeable.guidance" = "早めに回収したい場合は、Time Machine バックアップ用ドライブを接続してバックアップを完了するか、Mac を再起動してください。";
+
+"virtual.snapshots.name" = "Time Machine ローカルスナップショット（%lld 件）";
+"virtual.snapshots.extra" = " ほか計 %lld 件";
+"virtual.snapshots.total_suffix" = "（計 %lld 件）";
+"virtual.snapshots.explanation" = "Time Machine が有効でバックアップドライブ未接続のとき、macOS は SSD 内に1時間ごとの APFS スナップショットを保持します。大容量ファイル削除後も古いブロックが一時保持され、システムデータが減らない原因になります。";
+"virtual.snapshots.why" = "ローカルスナップショットは APFS のメタデータであり通常フォルダとして見えないため、すべて「システムデータ」に計上されます。";
+"virtual.snapshots.impact" = "閲覧のみ：削除にはシステムコマンド（`tmutil`）が必要なため、ClearLens の安全モードでは自動削除しません。";
+"virtual.snapshots.guidance" = "Time Machine 外付けドライブでバックアップを実行するか、ターミナルで `tmutil thinlocalsnapshots / 10000000000 4` を実行して安全に整理できます。";
+
+/* CLI Developer Targets */
+"cli.npm.title" = "npm パッケージキャッシュ (~/.npm)";
+"cli.npm.exp" = "Node.js の npm インストール時に保存されるローカルキャッシュです。";
+"cli.npm.impact" = "安全に削除可能。次回の npm install 時に必要なパッケージが自動再取得されます。";
+
+"cli.pnpm.title" = "pnpm ストアキャッシュ (~/.pnpm-store)";
+"cli.pnpm.exp" = "pnpm のコンテンツアドレス可能ストアで、過去プロジェクトの古いバージョンが蓄積します。";
+"cli.pnpm.impact" = "安全に削除可能。既存の node_modules には影響せず、次回インストール時に再取得されます。";
+
+"cli.yarn.title" = "Yarn キャッシュ (~/.yarn)";
+"cli.yarn.exp" = "Yarn パッケージマネージャがローカルに保持するオフラインキャッシュです。";
+"cli.yarn.impact" = "安全に削除可能。次回インストール時に自動で再生成されます。";
+
+"cli.dotcache.title" = "CLI・AI ツール共通キャッシュ (~/.cache)";
+"cli.dotcache.exp" = "pip、uv、Hugging Face モデル、Playwright、pre-commit 等のキャッシュが集約され、数十 GB になることがあります。";
+"cli.dotcache.impact" = "基本的に安全ですが、ローカル AI モデル（Hugging Face 等）を含む場合は事前にサブフォルダを確認してください。";
+
+"cli.gradle.title" = "Gradle ビルドキャッシュ (~/.gradle/caches)";
+"cli.gradle.exp" = "Android / Java プロジェクトの Gradle ビルドで取得された依存ライブラリとキャッシュです。";
+"cli.gradle.impact" = "安全に削除可能。次回ビルド時に Gradle が自動で再取得します。";
+
+"cli.maven.title" = "Maven ローカルリポジトリ (~/.m2/repository)";
+"cli.maven.exp" = "Maven がダウンロードした Java 依存ライブラリと旧バージョンです。";
+"cli.maven.impact" = "安全に削除可能。次回ビルド時に自動で再取得されます。";
+
+"cli.cargo.title" = "Rust Cargo キャッシュ (~/.cargo/registry)";
+"cli.cargo.exp" = "Rust ビルド時にダウンロードされた crates のソースとインデックスキャッシュです。";
+"cli.cargo.impact" = "安全に削除可能。次回ビルド時に Cargo が自動で再取得します。";
+
+"cli.cocoapods.title" = "CocoaPods キャッシュ (~/.cocoapods)";
+"cli.cocoapods.exp" = "iOS / macOS 開発用 CocoaPods の Specs インデックスとキャッシュです。";
+"cli.cocoapods.impact" = "安全に削除可能。次回 `pod install` 時に再同期されます。";
+
+"cli.pubcache.title" = "Dart / Flutter キャッシュ (~/.pub-cache)";
+"cli.pubcache.exp" = "Flutter / Dart でダウンロードされたパッケージのソースキャッシュです。";
+"cli.pubcache.impact" = "安全に削除可能。次回 `flutter pub get` 時に再取得されます。";
+
+"cli.gomod.title" = "Go Module キャッシュ (~/go/pkg/mod/cache)";
+"cli.gomod.exp" = "Go 言語モジュールのダウンロード圧縮アーカイブです。";
+"cli.gomod.impact" = "安全に削除可能。次回 `go build` 時に自動で再取得されます。";
+
+"cli.ollama.title" = "Ollama ローカル LLM モデル (~/.ollama/models)";
+"cli.ollama.exp" = "Ollama でダウンロードしたローカル AI モデルの重みデータ（1つあたり 4〜40 GB）。";
+"cli.ollama.impact" = "要確認：ゴミ箱へ移動するとローカルモデルが削除され、再利用するには `ollama pull` が必要になります。";
+
+/* Messages / Mail / Backups / System Targets */
+"ios.backup.device_with_version" = "%@ バックアップ (iOS %@)";
+"ios.backup.device_only" = "%@ ローカルバックアップ";
+"ios.backup.default_device" = "iOS デバイス";
+"ios.backup.fallback_name" = "iPhone / iPad バックアップ (%@…)";
+"ios.backup.locked_name" = "iPhone / iPad バックアップ（フルディスクアクセスが必要）";
+"ios.backup.locked_exp" = "このフォルダは macOS のプライバシー保護対象です。「フルディスクアクセス」を許可すると端末ごとの容量を確認できます。";
+"ios.backup.locked_impact" = "権限を許可して再スキャンすると実際の容量確認と整理が可能になります。";
+
+"mail.name" = "Apple メールのオフラインデータと添付ファイル";
+"mail.exp" = "標準「メール」アプリが保存したメッセージデータベースと添付ファイルです。";
+"mail.why" = "メールの添付ファイルや検索インデックスは肥大化しやすく、システム設定では個別に確認しにくい領域です。";
+"mail.impact" = "閲覧のみ：~/Library/Mail を直接削除するとローカルメールが失われます。「メール」アプリ内で添付や古いメールを整理してください。";
+"mail.guidance" = "「メール」アプリ → 設定 → アカウントで添付ファイルの自動ダウンロード設定を見直すか、不要な大容量メールを削除してください。";
+
+"sys.caches.name" = "システム共有キャッシュ (/Library/Caches)";
+"sys.caches.exp" = "全ユーザー共通のシステム・ドライバ用キャッシュファイルです。";
+"sys.caches.guidance" = "閲覧のみ：Mac の再起動やセーフモード起動により macOS が古いシステムキャッシュを安全に整理します。";
+
+"sys.logs.name" = "システムログ (/Library/Logs)";
+"sys.logs.exp" = "システムサービス、インストーラ、診断レポートの全体ログです。";
+"sys.logs.guidance" = "多くの古いログは macOS が自動ローテーションします。確認が必要な場合は「Finder で表示」を使用してください。";
+
+"sys.updates.name" = "macOS アップデート一時領域 (/Library/Updates)";
+"sys.updates.exp" = "ダウンロード中または未削除の macOS システムアップデートファイルです。";
+"sys.updates.guidance" = "システムアップデート完了後に再起動すると通常は自動で消去されます。";
+
+"sys.appsupport.name" = "システム共有アプリデータ (/Library/Application Support)";
+"sys.appsupport.exp" = "全アカウント共通の大容量素材（GarageBand / Logic 音源ライブラリ、Adobe 共有データ、プリンタドライバ等）。";
+"sys.appsupport.guidance" = "「内部を展開」で容量の大きい素材を確認し、各ソフトの公式管理ツールから削除することをおすすめします。";
+
+"sys.varfolders.name" = "macOS 実行時一時領域 (/private/var/folders)";
+"sys.varfolders.exp" = "macOS や稼働中アプリが使用するユーザー別一時ファイルと dyld キャッシュです。";
+"sys.varfolders.guidance" = "稼働中の一時ファイルは手動削除しないでください。Mac の再起動が最も安全かつ確実な解放方法です。";
+
+"sys.shared.impact" = "閲覧のみ：システムやアプリの破損を防ぐため、システム領域はロックされています。";
+
+/* Curated Known Profiles */
+"known.deriveddata.name" = "Xcode ビルドキャッシュ (DerivedData)";
+"known.deriveddata.exp" = "Xcode のプロジェクト索引、ビルド中間ファイル、プレビューキャッシュです（10〜50 GB に達することがあります）。";
+"known.deriveddata.why" = "~/Library/Developer 内に保存されるため、macOS ではすべて「システムデータ」に計上されます。";
+"known.deriveddata.impact" = "ゴミ箱へ移動して問題ありません。次回 Xcode でプロジェクトを開いた際に自動で再ビルドされます。";
+
+"known.devicesupport.name" = "Xcode デバイスデバッグシンボル (%@)";
+"known.devicesupport.exp" = "実機 iPhone / iPad / Apple Watch のデバッグ時に取得された旧 OS バージョンのシンボル（1バージョン 2〜5 GB）。";
+"known.devicesupport.why" = "~/Library/Developer/Xcode 内にあり「システムデータ」に含まれます。";
+"known.devicesupport.impact" = "安全に削除可能。同じ旧 OS 実機を再度接続した際は Xcode が自動で再取得します。";
+
+"known.archives.name" = "Xcode アーカイブ (Archives)";
+"known.archives.exp" = "App Store 提出や配布用に作成された過去の .xcarchive（dSYM デバッグシンボル含む）。";
+"known.archives.why" = "~/Library/Developer/Xcode/Archives に保存され「システムデータ」を占有します。";
+"known.archives.impact" = "要確認：公開中バージョンのクラッシュ解析に dSYM が必要な場合は最新のアーカイブを残してください。";
+
+"known.simulator.name" = "iOS シミュレータ (CoreSimulator)";
+"known.simulator.exp" = "Xcode が作成した各バージョン iPhone / iPad シミュレータの仮想ディスクとテストアプリデータ。";
+"known.simulator.why" = "~/Library/Developer/CoreSimulator 配下にあり「システムデータ」として集計されます。";
+"known.simulator.impact" = "要確認：シミュレータ内のテストアプリとデータが初期化されます。不要ランタイムのみ消す場合は `xcrun simctl delete unavailable` も有効です。";
+
+"known.homebrew.name" = "Homebrew ダウンロードキャッシュ";
+"known.homebrew.exp" = "Homebrew のインストール・更新時に残った旧パッケージやボトルのキャッシュです。";
+"known.homebrew.why" = "~/Library/Caches/Homebrew にあり「システムデータ」に計上されます。";
+"known.homebrew.impact" = "安全に削除可能。インストール済みの Homebrew パッケージには一切影響しません。";
+
+"known.docker.name" = "Docker Desktop 仮想ディスクとコンテナ";
+"known.docker.exp" = "ローカルの Docker イメージ・コンテナ・ボリュームを格納する Docker.raw 仮想ディスクを含みます。";
+"known.docker.why" = "~/Library/Containers/com.docker.docker に保存され、すべて「システムデータ」に表示されます。";
+"known.docker.impact" = "要確認！フォルダごと削除するとローカルの Docker イメージとボリュームがすべて消えます。まずは Docker Desktop 内で `docker system prune` を試すことを推奨します。";
+
+"known.chrome.name" = "Google Chrome キャッシュ";
+"known.chrome.exp" = "Chrome が保存した Web 画像、動画バッファ、スクリプトキャッシュや更新一時ファイルです。";
+"known.chrome.why" = "~/Library/Caches 配下のため「システムデータ」に含まれます。";
+"known.chrome.impact" = "安全に削除可能。ブックマーク、パスワード、拡張機能は保持されます。";
+
+"known.spotify.name" = "Spotify 音楽ストリーミングキャッシュ";
+"known.spotify.exp" = "再生時にローカル保存された音声キャッシュで、数 GB まで膨らむことがあります。";
+"known.spotify.why" = "~/Library 内に保存され「システムデータ」に分類されます。";
+"known.spotify.impact" = "安全に削除可能。プレイリストやアカウントには影響せず、再生時に再ストリーミングされます。";
+
+"known.slack.cache.name" = "Slack キャッシュ";
+"known.slack.cache.exp" = "Slack が取得した画像プレビュー、サムネイル、UI キャッシュです。";
+"known.slack.cache.impact" = "安全に削除可能。次回 Slack 起動時に自動で再作成されます。";
+"known.slack.app.name" = "Slack アプリケーションデータ";
+"known.slack.app.exp" = "Slack のワークスペースキャッシュ、Service Worker、ローカル保存データ（数 GB になることがあります）。";
+"known.slack.app.impact" = "要確認：再ログインが必要になる場合がありますが、クラウド上のメッセージ履歴は失われません。";
+"known.slack.why" = "Electron アプリは大量の Chromium キャッシュを Library に保存し、すべて「システムデータ」に計上されます。";
+
+"known.discord.cache.name" = "Discord メディアキャッシュ";
+"known.discord.app.name" = "Discord アプリケーションデータ";
+"known.discord.exp" = "チャンネル閲覧時に一時保存された画像、GIF、動画、UI キャッシュです。";
+"known.discord.why" = "~/Library 配下に保存され「システムデータ」に計上されます。";
+"known.discord.cache.impact" = "安全に削除可能。アカウントやサーバー履歴には影響しません。";
+"known.discord.app.impact" = "要確認：削除後は Discord への再ログインが必要ですが、クラウド上の履歴は保持されます。";
+
+"known.line.name" = "LINE サンドボックスとトークメディア";
+"known.line.exp" = "Mac 版 LINE のトーク写真、動画、スタンプキャッシュ、ローカルメッセージ DB です。";
+"known.line.why" = "App Store サンドボックスアプリのため ~/Library/Containers に保存され「システムデータ」に表示されます。";
+"known.line.impact" = "要確認！コンテナごと削除するとログアウトされ未バックアップのメディアが消えます。内部展開で Cache のみ確認するか、LINE アプリ設定からキャッシュ削除を推奨します。";
+
+"known.telegram.name" = "Telegram メディアキャッシュとデータ";
+"known.telegram.exp" = "自動ダウンロードされたグループ動画・画像・ファイルキャッシュで、10 GB 以上になることも多い領域です。";
+"known.telegram.why" = "Group Containers または Application Support に保存され「システムデータ」に含まれます。";
+"known.telegram.impact" = "要確認：クラウド履歴は再取得できますが、コンテナごと削除すると再ログインが必要です。Telegram の「設定 → データとストレージ」からも個別削除できます。";
+
+"known.mobilesync.name" = "iPhone / iPad ローカルバックアップ (MobileSync)";
+"known.mobilesync.exp" = "Finder / iTunes 経由で Mac に作成された端末のフルバックアップ（1件 20〜100+ GB）。";
+"known.mobilesync.why" = "~/Library/Application Support/MobileSync/Backup にあり「iOS ファイル」や「システムデータ」を占有します。";
+"known.mobilesync.impact" = "要確認！該当端末のローカルバックアップが削除されます。iCloud バックアップや最新の控えを確認してから整理してください。";
+
+"known.messages_att.name" = "「メッセージ」ローカル添付ファイル";
+"known.messages_att.exp" = "iMessage / SMS で送受信した写真、動画、音声、添付ファイル（chat.db 本文履歴には触れません）。";
+"known.messages_att.why" = "~/Library/Messages/Attachments に蓄積し、大容量を占めることがあります。";
+"known.messages_att.impact" = "要確認：ローカルの添付メディアがゴミ箱へ移動します（iCloud メッセージ有効時はクラウドに残ります）。";
+
+"known.savedstate.name" = "アプリのウィンドウ復元状態 (Saved Application State)";
+"known.savedstate.exp" = "アプリ終了時のウィンドウ位置・サイズ・開閉状態の記録です。";
+"known.savedstate.why" = "~/Library/Saved Application State にあり「システムデータ」に分類されます。";
+"known.savedstate.impact" = "安全に削除可能。次回起動時に標準ウィンドウ位置で開くだけで、データや設定は失われません。";
+
+"known.adobe.cache.name" = "Adobe メディア・プレビューキャッシュ";
+"known.adobe.app.name" = "Adobe アプリケーションデータ";
+"known.adobe.exp" = "Photoshop / Premiere / After Effects 等のメディアキャッシュ、プレビュー、フォント支援データです。";
+"known.adobe.why" = "アプリ本体外側の Library に保存されるため「システムデータ」に計上されます。";
+"known.adobe.cache.impact" = "安全に削除可能。プロジェクトを開いた際に自動で再生成されます。";
+"known.adobe.app.impact" = "要確認：プラグインやプリセット、Creative Cloud 部品を含む場合があるため事前に確認してください。";
+
+"known.clouddocs.name" = "iCloud Drive 同期キャッシュ (CloudDocs / bird)";
+"known.clouddocs.exp" = "macOS の iCloud Drive 同期に必要なローカル一時領域とデータベースです。";
+"known.clouddocs.why" = "システムサービス bird が管理しており「システムデータ」に計上されます。";
+"known.clouddocs.impact" = "保護対象：同期競合やファイル消失を防ぐため手動削除は禁止されています。";
+"known.clouddocs.guidance" = "「システム設定 → Apple Account → iCloud」で「Mac ストレージを最適化」を有効にすると自動でローカル容量を解放できます。";
+
+"known.protected_override_impact" = "保護パス：ClearLens が自動で「閲覧のみ」にロックしました。";
+
+/* Generic Fallback Profiles */
+"generic.protected.exp" = "macOS の保護領域またはシステム管理パスであり、OS や主要サービスの動作に必要です。";
+"generic.protected.impact" = "保護対象：ClearLens はゴミ箱への移動を禁止し、容量確認のみ許可します。";
+
+"generic.cache.installed.exp" = "「%@」の実行中に生成された一時キャッシュ（サムネイルや通信リソース等）です。";
+"generic.cache.uninstalled.exp" = "アプリ（%@）が残したキャッシュフォルダです。";
+"generic.cache.impact" = "安全に削除可能：設定や個人ファイルには通常影響せず、次回起動時に再作成されます。";
+
+"generic.logs.exp" = "「%@」の動作記録、デバッグ情報、クラッシュログファイルです。";
+"generic.logs.impact" = "安全に削除可能：古いログを消してもアプリやデータに影響はありません。";
+
+"generic.dev.exp" = "開発ツールまたはパッケージマネージャ（%@）のローカルビルド・取得キャッシュです。";
+"generic.dev.impact" = "通常は安全に削除可能。次回のビルドやインストール時に自動で再取得されます。";
+
+"generic.appsupport.installed.exp" = "「%@」の設定 DB、プラグイン、オフラインデータや内蔵キャッシュを格納するフォルダです。";
+"generic.appsupport.uninstalled.exp" = "「アプリケーション」フォルダに該当アプリが見つかりません。アンインストール済みの残留データまたは常駐ツールの可能性があります。";
+"generic.appsupport.impact" = "要確認：ライセンス、プラグイン、ログイン状態等を含む可能性があります。事前に内部を展開するか Finder で確認してください。";
+
+"generic.container.installed.exp" = "「%@」の macOS サンドボックスコンテナ。キャッシュ、環境設定、ローカルデータが格納されています。";
+"generic.container.uninstalled.exp" = "サンドボックスコンテナ（%@）。該当アプリが検出されないため、システム機能拡張または削除済みアプリの残骸の可能性があります。";
+"generic.container.impact" = "要確認：アプリのサンドボックス全体が含まれます。キャッシュだけ消したい場合は内部の `Data/Library/Caches` を確認してください。";
+
+"generic.messages.exp" = "メール、メッセージ添付ファイル、または端末バックアップ関連データです。";
+"generic.messages.impact" = "要確認：クラウドや別媒体にバックアップがあることを確認してから整理してください。";
+
+"generic.system.exp" = "/Library または /private/var 内のシステム共有キャッシュ・支援ファイルです。";
+"generic.system.impact" = "閲覧のみ：権限や SIP で保護されています。各ソフトの公式アンインストーラや OS 更新で管理してください。";
+
+"generic.snapshot.exp" = "macOS の APFS と Time Machine が動的管理するスナップショットまたはパージ可能領域です。";
+"generic.snapshot.impact" = "閲覧のみ：空き容量不足時に macOS が自動回収するか、Time Machine 標準機能で管理されます。";
+
+/* TrashCleaner & Reports */
+"clean.missing_file" = "ファイルが存在しないか、すでに移動されています。";
+"clean.status.trashed" = "ゴミ箱へ安全に移動しました（Finder のゴミ箱から戻せます）";
+"clean.status.blocked" = "安全ガードによりブロック：%@";
+"clean.status.failed" = "移動できませんでした：%@";
+"clean.history.trashed_short" = "ゴミ箱へ移動済み";
+"clean.history.blocked_short" = "ブロック：%@";
+"clean.history.failed_short" = "失敗：%@";
+
+/* UI — Sidebar & Navigation */
+"nav.overview" = "システムデータ概要";
+"nav.all_items" = "すべてのシステムデータ項目";
+"nav.history" = "クリーン履歴";
+"sidebar.section.overview" = "概要";
+"sidebar.section.breakdown" = "「システムデータ / その他」内訳";
+"sidebar.section.safety" = "安全と履歴";
+"sidebar.item.overview" = "システムデータ概要";
+"sidebar.item.all_items" = "すべての項目";
+"sidebar.item.history" = "クリーン履歴";
+"sidebar.snapshots_count" = "%lld 件";
+"sidebar.footer.title" = "ゴミ箱セーフモード有効";
+"sidebar.footer.subtitle" = "保護パスを自動ロック・いつでも復元可能";
+
+/* UI — Toolbar */
+"toolbar.scanning_fallback" = "スキャン中…";
+"toolbar.stop" = "停止";
+"toolbar.rescan" = "再スキャン";
+"toolbar.rescan_help" = "システムデータ / その他を再スキャン (⌘R)";
+"toolbar.limited_access" = "権限制限あり";
+"toolbar.limited_access_help" = "システム設定を開いてフルディスクアクセスを許可";
+"toolbar.inspector" = "詳細";
+"toolbar.inspector_help" = "右側の詳細解説パネルを表示/非表示 (⌘⇧I)";
+"toolbar.language_help" = "表示言語を切り替え";
+"toolbar.cleaning_overlay" = "選択した項目を安全にゴミ箱へ移動中…";
+
+/* UI — Permission Banner */
+"banner.fda.title" = "「フルディスクアクセス」が未許可です";
+"banner.fda.desc_with_count" = "スキャン中に %lld 件の保護ディレクトリ（メール、メッセージ添付、iPhone バックアップ等）を権限制限で読み込めませんでした。許可するとシステムデータ全体を表示できます。";
+"banner.fda.desc_generic" = "macOS はメール、メッセージ添付、Safari、iPhone バックアップ等を保護しています。「プライバシーとセキュリティ → フルディスクアクセス」で ClearLens を有効にしてください。";
+"banner.fda.open_settings" = "システム設定を開く";
+"banner.fda.rescan" = "再スキャン";
+"banner.fda.dismiss_help" = "この通知を閉じる";
+
+/* UI — Overview */
+"overview.kpi.total.title" = "解析済み「システムデータ」";
+"overview.kpi.total.sub" = "7つの実カテゴリを重複なしで集計";
+"overview.kpi.safe.title" = "安全に削除可能";
+"overview.kpi.safe.sub" = "キャッシュ・ログ・ビルド一時ファイル";
+"overview.kpi.safe.action" = "安全項目を一括選択";
+"overview.kpi.caution.title" = "要確認スペース";
+"overview.kpi.caution.sub" = "アプリデータ・コンテナ・添付・バックアップ";
+"overview.kpi.purgeable.title" = "パージ可能＆スナップショット";
+"overview.kpi.purgeable.sub_snapshots" = "Time Machine ローカルスナップショット %lld 件";
+"overview.kpi.purgeable.sub_auto" = "macOS が必要に応じて自動解放";
+
+"overview.storage.available_of_total" = "空き %@ / 合計 %@";
+"overview.storage.legend_used" = "実使用量：%@";
+"overview.storage.legend_purgeable" = "APFS パージ可能：%@";
+"overview.storage.legend_free" = "純空き容量：%@";
+"overview.storage.breakdown_title" = "「システムデータ / その他」構成比";
+"overview.storage.analyzed_total" = "解析合計 %@";
+
+"overview.chart.title" = "カテゴリ別サイズランキング";
+"overview.chart.hint" = "左サイドバーまたは上のカテゴリをクリックして詳細を確認";
+"overview.chart.empty" = "1 MB を超えるシステムデータ項目は見つかりませんでした。";
+"overview.chart.axis_gb" = "サイズ (GB)";
+"overview.chart.axis_category" = "カテゴリ";
+
+"overview.top10.title" = "容量消費トップ 10";
+"overview.top10.view_all" = "すべて表示";
+"overview.top10.empty" = "容量を消費している項目はありません。";
+
+"overview.scanning.fallback" = "ディスクをスキャン中…";
+"overview.scanning.discovered" = "現在 %@ を解析済み";
+"overview.scanning.stop" = "スキャン停止";
+
+"overview.welcome.title" = "macOS「システムデータ / その他」の中身を可視化";
+"overview.welcome.desc" = "ClearLens は ~/Library キャッシュ、開発ツール、サンドボックスコンテナ、ログ、バックアップ、ローカルスナップショットを安全に分解し、分かりやすい解説と安全度を表示します。";
+"overview.welcome.cta" = "スキャンを開始";
+
+/* UI — Category Detail & Rows */
+"category_detail.all.title" = "すべてのシステムデータ項目";
+"category_detail.all.subtitle" = "全カテゴリの詳細リスト（重複パスを自動除外済み）";
+"category_detail.count" = "全 %lld 件";
+"category_detail.why_prefix" = "システムデータに含まれる理由：%@";
+"category_detail.search_placeholder" = "名前・パス・説明を検索…";
+"category_detail.filter.all" = "すべて";
+"category_detail.filter.leftovers" = "残留候補のみ";
+"category_detail.filter.leftovers_help" = "「アプリケーション」に対応するアプリが見つからないフォルダのみ表示";
+"category_detail.sort.label" = "並び替え";
+"category_detail.sort.size" = "大きい順";
+"category_detail.sort.name" = "名前順 A–Z";
+"category_detail.sort.modified" = "更新日順";
+"category_detail.select_safe" = "安全項目を選択";
+"category_detail.select_safe_help" = "この一覧の「安全に削除可」項目をすべて選択";
+"category_detail.snapshots.header" = "検出された Time Machine ローカルスナップショット（%lld 件）";
+"category_detail.snapshots.note" = "APFS が管理する読み取り専用情報です。外付けバックアップを完了するか、ターミナルで `tmutil thinlocalsnapshots /` を実行してください。";
+"category_detail.empty.title" = "一致する項目がありません";
+"category_detail.empty.desc" = "安全フィルタや検索語をリセットするか、再スキャンをお試しください。";
+
+"row.remove_from_queue" = "クリーン対象から外す";
+"row.add_to_queue" = "クリーン対象に追加（ゴミ箱へ移動）";
+"row.locked_help" = "「閲覧のみ」のため誤削除防止ロック中";
+"row.leftover_badge" = "残留候補";
+"row.leftover_help" = "「アプリケーション」に対応する本体が見つかりません";
+"row.denied_help" = "権限制限により %lld 件のサブフォルダを読み取れませんでした（実容量はこれより大きい場合があります）";
+"row.file_count" = "· %@ ファイル";
+"row.inspect_subfolders_help" = "内部フォルダの内訳を展開";
+"row.reveal_finder_help" = "Finder で表示";
+"row.system_managed" = "システム管理";
+
+/* UI — Inspector */
+"inspector.leftover_badge" = "削除済みアプリの残留候補";
+"inspector.stat.size" = "実容量";
+"inspector.stat.dynamic" = "動的管理";
+"inspector.stat.snapshots" = "スナップショット";
+"inspector.stat.files" = "ファイル数";
+"inspector.stat.modified" = "最終更新";
+"inspector.cta.selected" = "クリーン対象に追加済み（クリックで解除）";
+"inspector.cta.select" = "クリーン対象に追加（ゴミ箱へ移動）";
+"inspector.locked_notice" = "保護項目：システムや重要データの誤削除を防ぐため「閲覧のみ」にロックされています。";
+"inspector.section.what" = "これは何ですか？";
+"inspector.section.why" = "なぜ「システムデータ / その他」に入るのか？";
+"inspector.section.impact" = "ゴミ箱へ移動した場合の影響";
+"inspector.section.guidance" = "おすすめの対処法";
+"inspector.section.denied" = "権限に関する注意";
+"inspector.section.denied_body" = "内部の %lld 件のサブパスが macOS のプライバシー制限で読み込めず、実容量は表示より大きい可能性があります。";
+"inspector.section.location" = "保存場所";
+"inspector.btn.reveal" = "Finder で表示";
+"inspector.btn.subfolders" = "内部を展開";
+"inspector.btn.copy_path_help" = "フルパスをコピー";
+"inspector.empty.title" = "左の項目を選択してください";
+"inspector.empty.desc" = "フォルダの用途、安全度、削除時の影響をここに表示します。";
+
+/* UI — Subfolder Sheet */
+"subfolder.title" = "内部スペース解析：%@";
+"subfolder.subtitle" = "サブフォルダをダブルクリックまたは › を押すとさらに奥まで掘り下げられます";
+"subfolder.open_current" = "現在のフォルダを Finder で開く";
+"subfolder.close" = "閉じる";
+"subfolder.loading" = "サブ項目の実ディスク使用量を計算中…";
+"subfolder.empty" = "空のフォルダか、権限制限により読み込めません。";
+"subfolder.file_count" = "%@ ファイル";
+"subfolder.denied_help" = "権限保護されたパスを %lld 件含む";
+"subfolder.enter_help" = "フォルダを開く";
+
+/* UI — Bottom Selection Bar */
+"bar.selected_count" = "%lld 件選択中";
+"bar.estimated_free" = "解放見込み %@";
+"bar.safe_count" = "安全 %lld 件";
+"bar.caution_count" = "要確認 %lld 件";
+"bar.trash_note" = "（ゴミ箱へ移動・いつでも復元可能）";
+"bar.clear" = "選択解除";
+"bar.review_trash" = "確認してゴミ箱へ移動…";
+
+/* UI — Confirmation Sheet */
+"confirm.title" = "ゴミ箱への移動を確認";
+"confirm.subtitle" = "%lld 件を選択中 · 解放見込み %@";
+"confirm.guarantee.title" = "安全保証：macOS のゴミ箱へ移動するのみで完全削除しません";
+"confirm.guarantee.body" = "後から必要になった場合は Finder のゴミ箱から「戻す」ことができます。ゴミ箱を空にした時点でディスク空き容量が完全に回収されます。";
+"confirm.caution.title" = "「要確認」項目が %lld 件含まれています";
+"confirm.caution.body" = "ログイン状態、オフラインデータ、添付ファイルや端末バックアップが含まれる場合があります。下のリストを確認してから実行してください。";
+"confirm.section.caution" = "要確認項目（%lld）";
+"confirm.section.safe" = "安全に削除可（%lld）";
+"confirm.cancel" = "キャンセル";
+"confirm.action" = "ゴミ箱へ移動（%@）";
+
+/* UI — Clean Result Sheet */
+"result.title" = "ゴミ箱へ移動しました";
+"result.subtitle" = "%lld 件を移動完了 · 合計 %@";
+"result.tip" = "ファイルは安全にゴミ箱へ移動されました。各アプリが正常に動作することを確認してからゴミ箱を空にすると、空き容量が回収されます。";
+"result.open_trash" = "ゴミ箱を開く";
+"result.done" = "完了";
+
+/* UI — History View */
+"history.title" = "このセッションのクリーン履歴";
+"history.subtitle" = "すべての項目はゴミ箱へ移動されており、空にするまで Finder から復元できます。";
+"history.open_trash" = "ゴミ箱を開く";
+"history.empty.title" = "クリーン履歴はまだありません";
+"history.empty.desc" = "項目を選択して「確認してゴミ箱へ移動…」を実行すると履歴が記録されます。";
+"history.section_summary" = "成功 %lld 件 · %@";

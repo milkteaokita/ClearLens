@@ -5,6 +5,8 @@ struct CategoryDetailView: View {
     @Bindable var viewModel: ScannerViewModel
     let category: StorageCategory?
 
+    private var lang: AppLanguage { viewModel.effectiveLanguage }
+
     private var items: [ScannedItem] {
         viewModel.filteredItems(for: category)
     }
@@ -20,20 +22,17 @@ struct CategoryDetailView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Header & Explanation Card
             headerBanner
                 .padding(.horizontal, 18)
                 .padding(.top, 14)
                 .padding(.bottom, 10)
 
-            // Filter & Controls Bar
             filterBar
                 .padding(.horizontal, 18)
                 .padding(.bottom, 10)
 
             Divider()
 
-            // Main Scrollable List
             if items.isEmpty {
                 emptyState
             } else {
@@ -43,6 +42,7 @@ struct CategoryDetailView: View {
                             ScannedItemRowView(
                                 item: item,
                                 maxBytes: maxBytes,
+                                language: lang,
                                 isSelectedForTrash: viewModel.isSelected(item),
                                 isInspected: viewModel.inspectedItemID == item.id,
                                 showCategoryTag: category == nil,
@@ -56,7 +56,6 @@ struct CategoryDetailView: View {
                             Divider().padding(.leading, 48)
                         }
 
-                        // Extra detailed list for Time Machine local snapshots when viewing that category
                         if category == .snapshotsAndPurgeable,
                            let snapshots = viewModel.scanResult?.localSnapshots,
                            !snapshots.isEmpty {
@@ -85,9 +84,9 @@ struct CategoryDetailView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(category?.title ?? "全部系統資料項目")
+                    Text(category?.title(in: lang) ?? viewModel.t("category_detail.all.title"))
                         .font(.title3.bold())
-                    Text(category?.subtitle ?? "跨所有類別的完整「系統資料 / 其他」細項清單（已自動排除重疊路徑）")
+                    Text(category?.subtitle(in: lang) ?? viewModel.t("category_detail.all.subtitle"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -99,7 +98,7 @@ struct CategoryDetailView: View {
                         ?? (viewModel.scanResult?.overview.scannedSystemDataBytes ?? 0)
                     Text(ByteFormatter.string(from: total))
                         .font(.title3.bold().monospacedDigit())
-                    Text("共 \(items.count) 個項目")
+                    Text(viewModel.f("category_detail.count", Int64(items.count)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -110,7 +109,7 @@ struct CategoryDetailView: View {
                     Image(systemName: "info.circle.fill")
                         .foregroundStyle(category.color)
                         .padding(.top, 1)
-                    Text("為何被歸在「系統資料」：\(category.whyInSystemData)")
+                    Text(viewModel.f("category_detail.why_prefix", category.whyInSystemData(in: lang)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -124,12 +123,11 @@ struct CategoryDetailView: View {
 
     private var filterBar: some View {
         VStack(alignment: .leading, spacing: 8) {
-            // Row 1: Flexible search + sort + quick safe select (stable min width across all categories)
             HStack(spacing: 8) {
                 HStack(spacing: 6) {
                     Image(systemName: "magnifyingglass")
                         .foregroundStyle(.secondary)
-                    TextField("搜尋名稱、路徑或說明…", text: $viewModel.searchText)
+                    TextField(viewModel.t("category_detail.search_placeholder"), text: $viewModel.searchText)
                         .textFieldStyle(.plain)
                     if !viewModel.searchText.isEmpty {
                         Button {
@@ -146,42 +144,49 @@ struct CategoryDetailView: View {
                 .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 .frame(minWidth: 140, maxWidth: .infinity)
 
-                Picker("排序", selection: $viewModel.sortOrder) {
+                Picker(viewModel.t("category_detail.sort.label"), selection: $viewModel.sortOrder) {
                     ForEach(ItemSortOrder.allCases) { order in
-                        Text(order.title).tag(order)
+                        Text(order.title(in: lang)).tag(order)
                     }
                 }
                 .labelsHidden()
-                .frame(width: 120)
+                .frame(width: 135)
 
                 if category?.isVirtualCategory != true {
-                    Button("勾選安全項目") {
+                    Button(viewModel.t("category_detail.select_safe")) {
                         viewModel.selectAllSafe(in: category)
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
-                    .help("自動勾選本分類中所有標示為「安全可清」的項目")
+                    .help(viewModel.t("category_detail.select_safe_help"))
                 }
             }
 
-            // Row 2: Safety filter pills + leftover toggle
             HStack(spacing: 8) {
                 HStack(spacing: 4) {
-                    filterPill(title: "全部", isActive: viewModel.safetyFilter == nil, tint: .accentColor) {
+                    filterPill(
+                        title: viewModel.t("category_detail.filter.all"),
+                        isActive: viewModel.safetyFilter == nil,
+                        tint: .accentColor
+                    ) {
                         viewModel.safetyFilter = nil
                     }
                     ForEach(SafetyLevel.allCases) { level in
-                        filterPill(title: level.displayName, isActive: viewModel.safetyFilter == level, tint: level.color) {
+                        filterPill(
+                            title: level.displayName(in: lang),
+                            isActive: viewModel.safetyFilter == level,
+                            tint: level.color
+                        ) {
                             viewModel.safetyFilter = (viewModel.safetyFilter == level) ? nil : level
                         }
                     }
                 }
 
                 if showsLeftoverToggle {
-                    Toggle("僅看疑似殘留", isOn: $viewModel.onlyPossibleLeftovers)
+                    Toggle(viewModel.t("category_detail.filter.leftovers"), isOn: $viewModel.onlyPossibleLeftovers)
                         .toggleStyle(.checkbox)
                         .controlSize(.small)
-                        .help("僅顯示未在「應用程式」中偵測到對應主程式的資料夾")
+                        .help(viewModel.t("category_detail.filter.leftovers_help"))
                 }
 
                 Spacer(minLength: 0)
@@ -206,9 +211,9 @@ struct CategoryDetailView: View {
 
     private func snapshotDetailList(snapshots: [LocalSnapshotInfo]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("偵測到的 Time Machine 本機快照清單（\(snapshots.count) 份）", systemImage: "clock.arrow.circlepath")
+            Label(viewModel.f("category_detail.snapshots.header", Int64(snapshots.count)), systemImage: "clock.arrow.circlepath")
                 .font(.headline)
-            Text("以下快照由 macOS APFS 檔案系統維護，屬於唯讀檢視資訊。建議接上備份硬碟或使用終端機 `tmutil thinlocalsnapshots /` 由系統安全管理。")
+            Text(viewModel.t("category_detail.snapshots.note"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
@@ -239,9 +244,9 @@ struct CategoryDetailView: View {
             Image(systemName: "tray")
                 .font(.system(size: 36))
                 .foregroundStyle(.secondary)
-            Text("此條件下沒有符合的項目")
+            Text(viewModel.t("category_detail.empty.title"))
                 .font(.headline)
-            Text("可嘗試切換安全分級篩選、清空搜尋關鍵字，或點擊「重新掃描」。")
+            Text(viewModel.t("category_detail.empty.desc"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -250,10 +255,10 @@ struct CategoryDetailView: View {
     }
 }
 
-/// Reusable high-density item row shared by Overview Top 10 and CategoryDetailView.
 struct ScannedItemRowView: View {
     let item: ScannedItem
     let maxBytes: Int64
+    let language: AppLanguage
     let isSelectedForTrash: Bool
     let isInspected: Bool
     let showCategoryTag: Bool
@@ -266,7 +271,6 @@ struct ScannedItemRowView: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            // Checkbox or Lock indicator
             if item.isSelectableForTrash {
                 Button(action: onToggleTrashSelection) {
                     Image(systemName: isSelectedForTrash ? "checkmark.square.fill" : "square")
@@ -274,19 +278,17 @@ struct ScannedItemRowView: View {
                         .foregroundStyle(isSelectedForTrash ? Color.accentColor : Color.secondary)
                 }
                 .buttonStyle(.plain)
-                .help(isSelectedForTrash ? "從清理清單移除" : "加入清理清單（移至垃圾桶）")
+                .help(L10n.t(isSelectedForTrash ? "row.remove_from_queue" : "row.add_to_queue", lang: language))
             } else {
                 Image(systemName: "lock.fill")
                     .font(.system(size: 13))
                     .foregroundStyle(.secondary.opacity(0.75))
                     .frame(width: 17)
-                    .help("此項目為「僅供檢視」，受防呆保護不可直接清理")
+                    .help(L10n.t("row.locked_help", lang: language))
             }
 
-            // Real App / Folder Icon
             ItemIconView(item: item, size: 30)
 
-            // Main Info Column
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(item.name)
@@ -294,7 +296,7 @@ struct ScannedItemRowView: View {
                         .lineLimit(1)
 
                     if showCategoryTag {
-                        Text(item.category.title)
+                        Text(item.category.title(in: language))
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(item.category.color)
                             .padding(.horizontal, 6)
@@ -303,32 +305,32 @@ struct ScannedItemRowView: View {
                     }
 
                     if item.isAppInstalled == false {
-                        Text("疑似殘留")
+                        Text(L10n.t("row.leftover_badge", lang: language))
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(.purple)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 1.5)
                             .background(Color.purple.opacity(0.12), in: Capsule())
-                            .help("未於「應用程式」資料夾中找到對應主程式")
+                            .help(L10n.t("row.leftover_help", lang: language))
                     }
 
                     if item.accessDeniedCount > 0 {
                         Image(systemName: "lock.trianglebadge.exclamationmark.fill")
                             .font(.caption)
                             .foregroundStyle(.orange)
-                            .help("有 \(item.accessDeniedCount) 個子目錄因權限限制未能讀取，大小可能低估")
+                            .help(L10n.f("row.denied_help", lang: language, Int64(item.accessDeniedCount)))
                     }
                 }
 
                 HStack(spacing: 8) {
-                    Text(item.subtitle ?? item.displayPath)
+                    Text(item.subtitle ?? item.displayPath(in: language))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
 
                     if item.fileCount > 0 {
-                        Text("· \(item.fileCount.formatted()) 個檔案")
+                        Text(L10n.f("row.file_count", lang: language, item.fileCount.formatted()))
                             .font(.caption)
                             .foregroundStyle(.tertiary)
                     }
@@ -337,7 +339,6 @@ struct ScannedItemRowView: View {
 
             Spacer(minLength: 8)
 
-            // Quick Actions on Hover
             if !item.isVirtual && item.url != nil {
                 HStack(spacing: 6) {
                     Button(action: onOpenSubfolders) {
@@ -345,24 +346,24 @@ struct ScannedItemRowView: View {
                             .font(.system(size: 13))
                     }
                     .buttonStyle(.borderless)
-                    .help("展開內部子資料夾佔用分布")
+                    .help(L10n.t("row.inspect_subfolders_help", lang: language))
 
                     Button(action: onRevealInFinder) {
                         Image(systemName: "arrow.up.forward.square")
                             .font(.system(size: 13))
                     }
                     .buttonStyle(.borderless)
-                    .help("在 Finder 中顯示")
+                    .help(L10n.t("row.reveal_finder_help", lang: language))
                 }
                 .opacity(isHovered || isInspected ? 1 : 0.35)
             }
 
-            // Safety Level Badge
-            SafetyBadge(level: item.safetyLevel, compact: true)
+            SafetyBadge(level: item.safetyLevel, language: language, compact: true)
 
-            // Size + Relative Bar
             VStack(alignment: .trailing, spacing: 4) {
-                Text(item.sizeBytes > 0 ? ByteFormatter.string(from: item.sizeBytes) : (item.isVirtual ? "系統管理" : "0 B"))
+                Text(item.sizeBytes > 0
+                    ? ByteFormatter.string(from: item.sizeBytes)
+                    : (item.isVirtual ? L10n.t("row.system_managed", lang: language) : "0 B"))
                     .font(.body.weight(.semibold).monospacedDigit())
                     .frame(minWidth: 74, alignment: .trailing)
 
